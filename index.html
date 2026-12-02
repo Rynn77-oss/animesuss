@@ -728,7 +728,6 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
   <p class="uHint">Akun baru? Isi username + bikin PIN 4 angka.<br>Sudah punya akun? Masukkan PIN kamu.</p>
   <p id="uErr"></p>
   <div class="row"><button id="uGo">MASUK</button></div>
-  <div id="uListWrap"><small>ATAU PILIH PEMAIN TERSIMPAN</small><div id="uList"></div></div>
 </div></div>
 
 <div class="screen" id="itemScr" hidden><div class="box uBox sBox">
@@ -2604,24 +2603,7 @@ async function addSelf(cur) { // TAMBAH saldo akun dev sendiri (langsung)
   openDev(); devMsg(ok ? `✔ ${cur === "coin" ? "🪙" : "💎"} +${n} masuk ke saldo DEV (total ${me[f]}).` : SAVE_FAIL, ok);
 }
 function openUser(first) {
-  const d = DB.load(), scr = $("#userScr"), list = $("#uList"); list.replaceChildren();
-  Object.entries(d.players).sort((a, b) => (b[1].lastLogin || 0) - (a[1].lastLogin || 0)).forEach(([k, pl]) => {
-    const c = document.createElement("div"), b = document.createElement("button"), x = document.createElement("i");
-    c.className = "uChip"; b.className = "alt"; rich(b, `${d.bans[k] ? "🚫 " : k === DEV_NAME ? "👑 " : ""}${pl.name} · ${pl.wins}/${pl.games}`);
-    b.onclick = () => { $("#uName").value = pl.name; $("#uPin").value = ""; $("#uErr").textContent = ""; $("#uPin").focus(); };
-    c.append(b);
-    if (k !== DEV_NAME) {
-      rich(x, "✕"); x.title = "Hapus pemain (butuh PIN)";
-      x.onclick = () => {
-        if (pl.pin) { const p = prompt(`Masukkan PIN milik "${pl.name}" untuk menghapus akunnya:`); if (p === null) return; if (hashPin(p.trim()) !== pl.pin) { $("#uErr").textContent = "PIN salah, akun tidak dihapus."; return; } }
-        else if (!confirm(`Hapus data pemain "${pl.name}"?`)) return;
-        delete d.players[k]; if (d.current === k) { d.current = null; USER = null; } DB.save(); openUser(first);
-      };
-      c.append(x);
-    }
-    list.append(c);
-  });
-  $("#uListWrap").hidden = !list.children.length; $("#uErr").textContent = "";
+  const scr = $("#userScr"); $("#uErr").textContent = "";
   $("#uName").value = first || !USER ? "" : USER.name; $("#uPin").value = ""; scr.hidden = false; setTimeout(() => $(first || !USER ? "#uName" : "#uPin").focus(), 50);
 }
 function initUser() {
