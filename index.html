@@ -640,7 +640,8 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
 #pesanInfo.ok{color:#15803d}#pesanInfo.err{color:#d7192d}
 .dGBtns button{display:inline-flex;align-items:center;gap:6px}
 .dGBtns .ic{width:26px;height:26px}
-.hd #dGText{margin-top:12px;text-align:left;font-size:21px}
+.hd #dGText,#dXText{margin-top:12px;text-align:left;font-size:21px}
+#dXItem{flex:1;min-width:0;padding:10px 12px;border:3px solid #d7192d;border-radius:12px;font:700 15px var(--fb);background:#fff;outline:none}
 .hd .dTabs button .ic{width:1.1em;height:1.1em;vertical-align:-.2em}
 .hd .msgTag .ic{width:1.1em;height:1.1em;vertical-align:-.2em}
 </style>
@@ -741,13 +742,13 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
 
 <div class="screen" id="devScr" hidden><div class="box uBox dBox hd dWide">
   <div class="dHead"><div><small class="uKick">KHUSUS AKUN RYNNSHIKI</small><br><h2>MENU DEV</h2></div><button id="dBack" class="alt">TUTUP</button></div>
-  <div class="dTabs" id="dTabs"><button data-t="fit"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear" xlink:href="#i-gear"/></svg> FITUR</button><button data-t="give"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gift" xlink:href="#i-gift"/></svg> KASIH</button><button data-t="data"><svg class="ic" viewBox="0 0 24 24"><use href="#i-clipboard" xlink:href="#i-clipboard"/></svg> DATA</button><button data-t="ban"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ban" xlink:href="#i-ban"/></svg> BAN</button><button data-t="un"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check" xlink:href="#i-check"/></svg> UNBAN</button><button data-t="msg"><svg class="ic" viewBox="0 0 24 24"><use href="#i-mail" xlink:href="#i-mail"/></svg> PESAN <span id="dInCount"></span></button><button data-t="item"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gift" xlink:href="#i-gift"/></svg> ITEM</button></div>
+  <div class="dTabs" id="dTabs"><button data-t="fit"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear" xlink:href="#i-gear"/></svg> FITUR</button><button data-t="give"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gift" xlink:href="#i-gift"/></svg> KASIH</button><button data-t="data"><svg class="ic" viewBox="0 0 24 24"><use href="#i-clipboard" xlink:href="#i-clipboard"/></svg> DATA</button><button data-t="ban"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ban" xlink:href="#i-ban"/></svg> BAN</button><button data-t="un"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check" xlink:href="#i-check"/></svg> UNBAN</button><button data-t="msg"><svg class="ic" viewBox="0 0 24 24"><use href="#i-mail" xlink:href="#i-mail"/></svg> PESAN <span id="dInCount"></span></button><button data-t="item"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gift" xlink:href="#i-gift"/></svg> ITEM</button><button data-t="tool"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear" xlink:href="#i-gear"/></svg> ALAT</button><button data-t="log"><svg class="ic" viewBox="0 0 24 24"><use href="#i-clipboard" xlink:href="#i-clipboard"/></svg> LOG</button></div>
   <div class="dPanel" data-p="fit"><div id="dTog"></div></div>
   <div class="dPanel" data-p="give" hidden>
     <div class="dGive"><input id="dGTo" maxlength="12" autocomplete="off" placeholder="Nama pemain"><input id="dGAmt" type="number" min="1" step="1" inputmode="numeric" placeholder="Jumlah"></div>
     <p class="hint">Ketik nama pemain di kolom kiri (tidak perlu pilih). Huruf besar/kecil bebas.</p>
     <input id="dGText" maxlength="120" autocomplete="off" placeholder="Tulis pesan untuk pemain (boleh kosong)...">
-    <div class="dGBtns"><button id="dGCoin"><svg class="ic" viewBox="0 0 24 24"><use href="#i-coin" xlink:href="#i-coin"/></svg> KASIH KOIN</button><button id="dGDm" class="alt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gem" xlink:href="#i-gem"/></svg> KASIH DM</button><button id="dTCoin" class="alt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-coin" xlink:href="#i-coin"/></svg> KURANGI KOIN</button><button id="dTDm" class="alt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gem" xlink:href="#i-gem"/></svg> KURANGI DM</button><button id="dPCoin" class="alt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-coin" xlink:href="#i-coin"/></svg> SET KOIN</button><button id="dPDm" class="alt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gem" xlink:href="#i-gem"/></svg> SET DM</button><button id="dUCoin"><svg class="ic" viewBox="0 0 24 24"><use href="#i-coin" xlink:href="#i-coin"/></svg> UNLIMITED KOIN</button><button id="dUDm"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gem" xlink:href="#i-gem"/></svg> UNLIMITED DM</button><button id="dSCoin"><svg class="ic" viewBox="0 0 24 24"><use href="#i-coin" xlink:href="#i-coin"/></svg> TAMBAH KOIN DEV</button><button id="dSDm"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gem" xlink:href="#i-gem"/></svg> TAMBAH DM DEV</button><button id="dGMsg" class="alt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-mail" xlink:href="#i-mail"/></svg> PESAN SAJA</button></div>
+    <div class="dGBtns"><button id="dRUnl" class="alt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gem" xlink:href="#i-gem"/></svg> HAPUS UNLIMITED</button><button id="dTCoin" class="alt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-coin" xlink:href="#i-coin"/></svg> KURANGI KOIN</button><button id="dTDm" class="alt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gem" xlink:href="#i-gem"/></svg> KURANGI DM</button><button id="dPCoin" class="alt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-coin" xlink:href="#i-coin"/></svg> SET KOIN</button><button id="dPDm" class="alt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gem" xlink:href="#i-gem"/></svg> SET DM</button><button id="dUCoin"><svg class="ic" viewBox="0 0 24 24"><use href="#i-coin" xlink:href="#i-coin"/></svg> UNLIMITED KOIN</button><button id="dUDm"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gem" xlink:href="#i-gem"/></svg> UNLIMITED DM</button><button id="dSCoin"><svg class="ic" viewBox="0 0 24 24"><use href="#i-coin" xlink:href="#i-coin"/></svg> TAMBAH KOIN DEV</button><button id="dSDm"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gem" xlink:href="#i-gem"/></svg> TAMBAH DM DEV</button><button id="dGMsg" class="alt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-mail" xlink:href="#i-mail"/></svg> PESAN SAJA</button></div>
     <p class="hint">KURANGI = potong saldo pemain terpilih (minimal jadi 0). SET = ubah saldo ke angka pas (boleh 0). UNLIMITED = tekan sekali untuk ON, tekan lagi untuk OFF (pemain melihat ∞). TAMBAH ... DEV = tambah saldo akun dev sendiri. Kolom pesan di atas dipakai sebagai ALASAN untuk KURANGI / SET, dan pemain otomatis dapat PESAN pemberitahuan.</p>
     <p class="hint">Dikirim lewat PESAN pemain (pojok kanan atas menu). Koin / DM masuk saldo setelah pemain menekan KLAIM.</p>
   </div>
@@ -766,6 +767,19 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
   </div>
   <div class="dPanel" data-p="un" hidden><div id="dUnList" class="dList"></div><div class="pager" id="pgUn"></div></div>
   <div class="dPanel" data-p="msg" hidden><div id="dInbox" class="dList"></div><div class="pager" id="pgMsg"></div></div>
+    <div class="dPanel" data-p="tool" hidden>
+    <div class="dAdd"><input id="dXTo" maxlength="12" autocomplete="off" placeholder="Nama pemain (untuk reset / mute / item)"></div>
+    <div class="dGBtns"><button id="dXReset" class="alt">RESET AKUN</button><button id="dXMute" class="alt">MUTE</button><button id="dXUnmute" class="alt">UNMUTE</button></div>
+    <div class="dAdd" style="margin-top:12px"><select id="dXItem"></select><button id="dXGive">KASIH ITEM</button></div>
+    <input id="dXText" maxlength="120" autocomplete="off" placeholder="Pesan untuk SEMUA pemain...">
+    <div class="dGBtns"><button id="dXBcast">KIRIM KE SEMUA</button></div>
+    <p class="hint">RESET AKUN = koin 100, DM 10, statistik 0, unlimited dicabut (item, PIN, dan foto tetap). MUTE = pemain tidak bisa kirim PESAN ke DEV. KASIH ITEM = item langsung masuk koleksi pemain. KIRIM KE SEMUA = pesan masuk ke kotak PESAN semua pemain (kecuali yang di-ban). Tombol berbahaya minta tekan dua kali.</p>
+  </div>
+  <div class="dPanel" data-p="log" hidden>
+    <div id="dLogList" class="dList"></div><div class="pager" id="pgLog"></div>
+    <div class="dGBtns"><button id="dLogClr" class="alt">HAPUS LOG</button></div>
+    <p class="hint">Riwayat tindakan DEV (kasih, kurangi, set, unlimited, ban, reset, mute, item, kirim ke semua). Tersimpan di browser ini saja, maksimal 200 catatan terakhir.</p>
+  </div>
   <p id="dMsg"></p>
 </div></div>
 <div class="screen" id="pesanScr" hidden><div class="box mlbBox">
@@ -2091,7 +2105,7 @@ const isDev = () => !!(USER && uKey(USER.name) === DEV_NAME && devAuth);
 const infOf = cur => !!(USER && ((isDev() && USER.dev[cur === "coin" ? "infCoin" : "infDM"]) || (USER.unl && USER.unl[cur])));
 const fmtMoney = (cur) => infOf(cur) ? "∞" : (cur === "coin" ? USER.coins : USER.dm);
 function normUser(u) {
-  const D = {coins: 100, dm: 10, inbox: [], mail: [], notes: [], items: [], item: "", banned: false, dev: {}, unl: {}, games: 0, wins: 0, losses: 0, crewGames: 0, impGames: 0, crewWins: 0, impWins: 0};
+  const D = {coins: 100, dm: 10, inbox: [], mail: [], notes: [], items: [], item: "", banned: false, muted: false, dev: {}, unl: {}, games: 0, wins: 0, losses: 0, crewGames: 0, impGames: 0, crewWins: 0, impWins: 0};
   for (const k in D) if (u[k] === undefined) u[k] = D[k]; return u;
 }
 function canPay(cur, n) { return infOf(cur) || (cur === "coin" ? USER.coins : USER.dm) >= n; }
@@ -2305,7 +2319,9 @@ function renderPesan() {
   box.scrollTop = keep;
 }
 function sendToDev() {
-  if (!USER) return; const inp = $("#pesanTx"), t = inp.value.trim();
+  if (!USER) return;
+  if (USER.muted && !isDev()) return pesanInfo("Kamu di-mute oleh DEV, jadi belum bisa kirim pesan.", false);
+  const inp = $("#pesanTx"), t = inp.value.trim();
   if (!t) return pesanInfo("Tulis pesannya dulu.", false);
   const d = DB.load(), k = uKey(USER.name), mine = Object.values(d.msgs).filter(m => m.k === k);
   if (Date.now() - Math.max(0, ...mine.map(m => m.at)) < 15000) return pesanInfo("Tunggu 15 detik sebelum kirim lagi.", false);
@@ -2422,7 +2438,7 @@ function openItems() {
 }
 /* ----- MENU DEV ----- */
 function devMsg(txt, ok) { const m = $("#dMsg"); rich(m, txt); m.className = ok ? "ok" : "err"; if (txt) toast(txt); }
-let devTab = "fit"; const devPg = {ban: 0, un: 0, msg: 0, data: 0};
+let devTab = "fit"; const devPg = {ban: 0, un: 0, msg: 0, data: 0, log: 0};
 function pager(box, total, per, key) {
   box.replaceChildren(); const pages = Math.max(1, Math.ceil(total / per)); devPg[key] = Math.max(0, Math.min(devPg[key], pages - 1));
   if (pages < 2) return;
@@ -2447,8 +2463,8 @@ function openDev() {
   const others = Object.keys(ds).filter(k => k !== DEV_NAME);
   fill($("#dBanList"), $("#pgBan"), "ban", others.filter(k => !d.bans[k]), "BAN", k => banPlayer(ds[k].name));
   fill($("#dUnList"), $("#pgUn"), "un", Object.keys(d.bans), "UN BAN", unbanPlayer, k => `${banName(d.bans[k], k)} · ${shortTime(banAt(d.bans[k]))}`);
-  [$("#dGCoin"), $("#dGDm"), $("#dGMsg"), $("#dTCoin"), $("#dTDm"), $("#dPCoin"), $("#dPDm"), $("#dUCoin"), $("#dUDm")].forEach(b => b.disabled = false);
-  renderInbox(); renderData(); renderItemPrices();
+  [$("#dRUnl"), $("#dGMsg"), $("#dTCoin"), $("#dTDm"), $("#dPCoin"), $("#dPDm"), $("#dUCoin"), $("#dUDm")].forEach(b => b.disabled = false);
+  renderInbox(); renderData(); renderItemPrices(); renderLog(); fillItemSel();
   $("#dTabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === devTab));
   $("#devScr").querySelectorAll(".dPanel").forEach(p => p.hidden = p.dataset.p !== devTab);
   $("#devScr").hidden = false;
@@ -2468,9 +2484,10 @@ function renderItemPrices() {
       const n = Math.floor(Number(amt.value));
       if (amt.value === "" || !Number.isFinite(n) || n < 0 || n > 9999999) return devMsg("Harga harus angka 0 atau lebih (maksimal 9999999).", false);
       const d = DB.load(); if (!d.prices) d.prices = {}; d.prices[it.id] = {cur: cv2, amt: n};
+      logDev(`Harga ${it.n}: ${n} ${cv2 === "coin" ? "koin" : "DM"}`);
       const ok = DB.save(); renderItemPrices(); devMsg(ok ? `✅ Harga ${it.n}: ${n} ${cv2 === "coin" ? "koin" : "DM"}.` : SAVE_FAIL, ok);
     };
-    rs.onclick = () => { const d = DB.load(); if (d.prices) delete d.prices[it.id]; const ok = DB.save(); renderItemPrices(); devMsg(ok ? `↩ Harga ${it.n} kembali ke awal.` : SAVE_FAIL, ok); };
+    rs.onclick = () => { const d = DB.load(); if (d.prices) delete d.prices[it.id]; logDev(`Harga ${it.n} direset`); const ok = DB.save(); renderItemPrices(); devMsg(ok ? `↩ Harga ${it.n} kembali ke awal.` : SAVE_FAIL, ok); };
     ctl.append(cur, amt, sv, rs); row.append(nm, ctl); box.append(row);
   });
 }
@@ -2489,10 +2506,11 @@ function renderData() {
     const banned = !!(d.bans[k] || p.banned), c = mkEl("div", "dpCard" + (banned ? " ban" : "")), hd = mkEl("div", "dpHd");
     hd.append(mkEl("b", "", (banned ? "🚫 " : "") + p.name), mkEl("span", "dpTag", "Lv " + lv));
     const tags = []; if (p.unl && p.unl.coin) tags.push("🪙 ∞"); if (p.unl && p.unl.dm) tags.push("💎 ∞");
+    if (p.muted) tags.push("MUTE");
     tags.forEach(t => hd.append(mkEl("span", "dpTag u", t)));
     const rows = [`🪙 ${p.coins} · 💎 ${p.dm}`, `Main ${p.games} · Menang ${p.wins} · Kalah ${p.losses} · WR ${wr}%`, `Kru ${p.crewWins || 0}/${p.crewGames || 0} · Impostor ${p.impWins || 0}/${p.impGames || 0} · Item ${(p.items || []).length}/${ITEMS.length}`, `Daftar ${shortTime(p.created)} · Login ${shortTime(p.lastLogin)}`];
     c.append(hd); rows.forEach(t => c.append(mkEl("div", "dpRow", t)));
-    const pick = mkEl("button", "alt", "PILIH"); pick.onclick = () => { $("#dGTo").value = p.name; devTab = "give"; openDev(); $("#dGAmt").focus(); };
+    const pick = mkEl("button", "alt", "PILIH"); pick.onclick = () => { $("#dXTo").value = p.name; $("#dGTo").value = p.name; devTab = "give"; openDev(); $("#dGAmt").focus(); };
     c.append(pick); box.append(c);
   });
 }
@@ -2528,6 +2546,7 @@ async function banPlayer(raw) {
   if (k === DEV_NAME) return devMsg("Akun dev tidak bisa di-ban.", false);
   if (d.bans[k]) return devMsg(`${banName(d.bans[k], k)} sudah di-ban.`, false);
   const p = d.players[k]; d.bans[k] = {name: p ? p.name : n, at: Date.now()}; if (p) p.banned = true;
+  logDev(`BAN ${banName(d.bans[k], k)}`);
   const ok = DB.save(); $("#dBanName").value = "";
   openDev(); devMsg(ok ? `🚫 ${banName(d.bans[k], k)} berhasil di-ban.` : SAVE_FAIL, ok);
 }
@@ -2535,6 +2554,7 @@ async function unbanPlayer(k) {
   if (CLOUD.on) await CLOUD.pull();
   const d = DB.load(), nm = banName(d.bans[k], k);
   delete d.bans[k]; if (d.players[k]) d.players[k].banned = false;
+  logDev(`UNBAN ${nm}`);
   const ok = DB.save(); openDev(); devMsg(ok ? `✅ ${nm} berhasil di-unban.` : SAVE_FAIL, ok);
 }
 async function giveTo(cur) { // cur: "coin" | "dm" | null (hanya pesan). Dikirim lewat PESAN pemain; saldo bertambah setelah diklaim
@@ -2550,6 +2570,7 @@ async function giveTo(cur) { // cur: "coin" | "dm" | null (hanya pesan). Dikirim
   } else if (!txt) return devMsg("Tulis isi pesannya dulu.", false);
   const m = {from: USER.name, text: txt || "Hadiah dari DEV untukmu!"}; if (gift) m.gift = gift;
   pushMail(p, m);
+  logDev(gift ? `Kirim ${cur === "coin" ? "koin" : "DM"} ${n} ke ${p.name}` : `Pesan ke ${p.name}`);
   const ok = DB.save(); $("#dGAmt").value = ""; $("#dGText").value = "";
   openDev(); devMsg(ok ? (gift ? `✔ ${cur === "coin" ? "🪙" : "💎"} ${n} dikirim lewat PESAN ke ${p.name} (masuk saldo setelah diklaim).` : `✔ Pesan terkirim ke ${p.name}.`) : SAVE_FAIL, ok);
 }
@@ -2564,6 +2585,7 @@ async function takeFrom(cur) { // KURANGI saldo pemain terpilih (langsung, minim
   p[f] = before - cut;
   const why = $("#dGText").value.trim().slice(0, 80);
   pushMail(p, {from: USER.name, text: `Saldo ${nm} kamu dikurangi ${cut} oleh DEV (sisa ${p[f]}).` + (why ? ` Alasan: ${why}` : "")});
+  logDev(`Kurangi ${nm} ${p.name}: -${cut} (sisa ${p[f]})`);
   const ok = DB.save(); $("#dGAmt").value = ""; $("#dGText").value = "";
   openDev(); devMsg(ok ? `✔ ${cur === "coin" ? "🪙" : "💎"} ${p.name} dikurangi ${cut} (sisa ${p[f]}).` : SAVE_FAIL, ok);
 }
@@ -2574,8 +2596,76 @@ async function toggleUnl(cur) { // KASIH / CABUT unlimited koin atau DM untuk pe
   p.unl = p.unl || {}; p.unl[cur] = !p.unl[cur];
   const nm = cur === "coin" ? "koin" : "DM", on = p.unl[cur], why = $("#dGText").value.trim().slice(0, 80);
   pushMail(p, {from: USER.name, text: on ? `Kamu diberi ${nm} UNLIMITED oleh DEV! Pakai sepuasnya.` + (why ? ` ${why}` : "") : `${nm} unlimited kamu dicabut oleh DEV.` + (why ? ` Alasan: ${why}` : "")});
+  logDev(`Unlimited ${nm} ${p.name}: ${on ? "ON" : "OFF"}`);
   const ok = DB.save(); $("#dGText").value = "";
   openDev(); devMsg(ok ? `${cur === "coin" ? "🪙" : "💎"} ${nm} UNLIMITED untuk ${p.name}: ${on ? "ON ✔" : "OFF"}` : SAVE_FAIL, ok);
+}
+async function removeUnl() { // HAPUS unlimited koin DAN diamond pemain terpilih sekaligus
+  if (CLOUD.on) await CLOUD.pull();
+  const d = DB.load(), k = uKey($("#dGTo").value), p = d.players[k];
+  if (!p || k === DEV_NAME) return devMsg("Isi nama pemain yang benar (huruf besar/kecil bebas).", false);
+  const had = !!(p.unl && (p.unl.coin || p.unl.dm));
+  p.unl = p.unl || {}; p.unl.coin = false; p.unl.dm = false;
+  const why = $("#dGText").value.trim().slice(0, 80);
+  if (had) pushMail(p, {from: USER.name, text: "Koin & DM unlimited kamu dicabut oleh DEV." + (why ? ` Alasan: ${why}` : "")});
+  if (had) logDev(`Hapus unlimited koin & DM ${p.name}`);
+  const ok = DB.save(); $("#dGText").value = "";
+  openDev(); devMsg(ok ? (had ? `✔ 🪙💎 Unlimited koin & diamond ${p.name} dihapus.` : `ℹ ${p.name} memang tidak punya unlimited koin / diamond.`) : SAVE_FAIL, ok);
+}
+/* ===== ALAT DEV: log, broadcast, reset akun, mute, kasih item ===== */
+function logDev(text) { const d = DB.load(); if (!Array.isArray(d.devLog)) d.devLog = []; d.devLog.unshift({at: Date.now(), text: String(text).slice(0, 140)}); if (d.devLog.length > 200) d.devLog.length = 200; }
+function renderLog() {
+  const d = DB.load(), L = Array.isArray(d.devLog) ? d.devLog : [], box = $("#dLogList"), PER = 8; box.replaceChildren();
+  pager($("#pgLog"), L.length, PER, "log");
+  if (!L.length) { box.textContent = "— belum ada catatan —"; return; }
+  L.slice(devPg.log * PER, devPg.log * PER + PER).forEach(e => box.append(mkEl("div", "dRow", `${shortTime(e.at)} · ${e.text}`)));
+}
+function fillItemSel() { const sel = $("#dXItem"); if (sel && sel.options.length !== ITEMS.length) sel.replaceChildren(...ITEMS.map(it => new Option(it.n, it.id))); }
+function armBtn(b, fn) { // tombol berbahaya: tekan 2x dalam 4 detik
+  if (b.dataset.arm) { clearTimeout(armBtn.h); delete b.dataset.arm; b.textContent = b.dataset.t0; return fn(); }
+  b.dataset.t0 = b.textContent; b.dataset.arm = "1"; b.textContent = "YAKIN? TEKAN LAGI";
+  armBtn.h = setTimeout(() => { delete b.dataset.arm; b.textContent = b.dataset.t0; }, 4000);
+}
+async function xTarget() {
+  if (CLOUD.on) await CLOUD.pull();
+  const d = DB.load(), k = uKey($("#dXTo").value), p = d.players[k];
+  if (!p || k === DEV_NAME) { devMsg("Isi nama pemain yang benar di kolom ALAT (huruf besar/kecil bebas).", false); return null; }
+  return {d, k, p};
+}
+async function resetAcc() {
+  const t = await xTarget(); if (!t) return; const {p} = t;
+  Object.assign(p, {coins: 100, dm: 10, games: 0, wins: 0, losses: 0, crewGames: 0, impGames: 0, crewWins: 0, impWins: 0, unl: {}});
+  pushMail(p, {from: USER.name, text: "Akunmu direset oleh DEV: koin, DM, dan statistik dikembalikan ke awal."});
+  logDev(`RESET akun ${p.name}`);
+  const ok = DB.save(); openDev(); devMsg(ok ? `✔ Akun ${p.name} direset (koin 100, DM 10, statistik 0).` : SAVE_FAIL, ok);
+}
+async function setMute(on) {
+  const t = await xTarget(); if (!t) return; const {p} = t;
+  if (!!p.muted === on) return devMsg(`${p.name} memang sudah ${on ? "di-mute" : "tidak di-mute"}.`, false);
+  p.muted = on;
+  pushMail(p, {from: USER.name, text: on ? "Kamu di-mute oleh DEV, jadi belum bisa kirim pesan ke DEV." : "Mute kamu dicabut oleh DEV. Kamu bisa kirim pesan lagi."});
+  logDev(`${on ? "MUTE" : "UNMUTE"} ${p.name}`);
+  const ok = DB.save(); openDev(); devMsg(ok ? `✔ ${p.name} ${on ? "di-mute" : "di-unmute"}.` : SAVE_FAIL, ok);
+}
+async function giveItem() {
+  const t = await xTarget(); if (!t) return; const {p} = t, it = ITEMS.find(x => x.id === $("#dXItem").value);
+  if (!it) return devMsg("Pilih itemnya dulu.", false);
+  if (!Array.isArray(p.items)) p.items = [];
+  if (p.items.includes(it.id)) return devMsg(`${p.name} sudah punya ${it.n}.`, false);
+  p.items.push(it.id);
+  pushMail(p, {from: USER.name, text: `Kamu diberi item ${it.n} oleh DEV! Cek di menu ITEM.`});
+  logDev(`Kasih item ${it.n} ke ${p.name}`);
+  const ok = DB.save(); openDev(); devMsg(ok ? `✔ Item ${it.n} masuk ke koleksi ${p.name}.` : SAVE_FAIL, ok);
+}
+async function broadcast() {
+  const txt = $("#dXText").value.trim().slice(0, 120);
+  if (!txt) return devMsg("Tulis isi pesan untuk semua pemain dulu.", false);
+  if (CLOUD.on) await CLOUD.pull();
+  const d = DB.load(); let n = 0;
+  for (const k in d.players) { if (k === DEV_NAME || d.bans[k] || d.players[k].banned) continue; pushMail(d.players[k], {from: USER.name, text: txt}); n++; }
+  if (!n) return devMsg("Belum ada pemain lain yang bisa dikirimi.", false);
+  logDev(`Pesan ke SEMUA (${n} pemain): ${txt.slice(0, 60)}`);
+  const ok = DB.save(); $("#dXText").value = ""; openDev(); devMsg(ok ? `✔ Pesan terkirim ke ${n} pemain.` : SAVE_FAIL, ok);
 }
 async function setBal(cur) { // SET saldo pemain terpilih ke angka tertentu (boleh 0) + pesan pemberitahuan
   if (CLOUD.on) await CLOUD.pull();
@@ -2588,6 +2678,7 @@ async function setBal(cur) { // SET saldo pemain terpilih ke angka tertentu (bol
   p[f] = n;
   const why = $("#dGText").value.trim().slice(0, 80);
   pushMail(p, {from: USER.name, text: `Saldo ${nm} kamu diatur DEV menjadi ${n} (sebelumnya ${before}).` + (why ? ` Alasan: ${why}` : "")});
+  logDev(`Set ${nm} ${p.name} jadi ${n}`);
   const ok = DB.save(); $("#dGAmt").value = ""; $("#dGText").value = "";
   openDev(); devMsg(ok ? `✔ ${cur === "coin" ? "🪙" : "💎"} saldo ${p.name} diatur ${before} → ${n}.` : SAVE_FAIL, ok);
 }
@@ -2599,6 +2690,7 @@ async function addSelf(cur) { // TAMBAH saldo akun dev sendiri (langsung)
 
   const f = cur === "coin" ? "coins" : "dm", me = DB.load().players[DEV_NAME] || USER;
   me[f] = Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, Math.floor(Number(me[f]) || 0)) + n); if (me !== USER) USER[f] = me[f];
+  logDev(`Tambah ${cur === "coin" ? "koin" : "DM"} DEV +${n}`);
   const ok = DB.save(); $("#dGAmt").value = ""; refreshUser();
   openDev(); devMsg(ok ? `✔ ${cur === "coin" ? "🪙" : "💎"} +${n} masuk ke saldo DEV (total ${me[f]}).` : SAVE_FAIL, ok);
 }
@@ -2628,8 +2720,13 @@ function initUser() {
   $("#dDataQ").oninput = () => { devPg.data = 0; renderData(); };
   $("#dDataClr").onclick = () => { $("#dDataQ").value = ""; devPg.data = 0; renderData(); };
   $("#dBanGo").onclick = () => banPlayer($("#dBanName").value);
-  $("#dGCoin").onclick = () => giveTo("coin");
-  $("#dGDm").onclick = () => giveTo("dm");
+  $("#dRUnl").onclick = () => removeUnl();
+  $("#dXReset").onclick = e => armBtn(e.currentTarget, resetAcc);
+  $("#dXMute").onclick = () => setMute(true);
+  $("#dXUnmute").onclick = () => setMute(false);
+  $("#dXGive").onclick = () => giveItem();
+  $("#dXBcast").onclick = e => armBtn(e.currentTarget, broadcast);
+  $("#dLogClr").onclick = e => armBtn(e.currentTarget, () => { const d = DB.load(); d.devLog = []; devPg.log = 0; DB.save(); openDev(); devMsg("Log dihapus.", true); });
   $("#dGMsg").onclick = () => giveTo(null);
   $("#dTCoin").onclick = () => takeFrom("coin");
   $("#dTDm").onclick = () => takeFrom("dm");
@@ -2642,7 +2739,7 @@ function initUser() {
   $("#mPesan").onclick = openPesan; $("#pesanBack").onclick = closePesan; $("#pesanSend").onclick = sendToDev; $("#pesanClaimAll").onclick = claimAll;
   $("#pesanReadAll").onclick = () => { markMailRead(); renderPesan(); };
   $("#pesanDelAll").onclick = () => { USER.mail = (USER.mail || []).filter(m => m.gift && !m.claimed); DB.save(); refreshUser(); };
-  [$("#dGText"), $("#dGTo"), $("#dDataQ"), $("#pesanTx")].forEach(el => ["keydown", "keyup"].forEach(ev => el.addEventListener(ev, e => { e.stopPropagation(); if (ev === "keydown" && e.key === "Enter" && el.id === "pesanTx") sendToDev(); })));
+  [$("#dGText"), $("#dGTo"), $("#dXTo"), $("#dXText"), $("#dDataQ"), $("#pesanTx")].forEach(el => ["keydown", "keyup"].forEach(ev => el.addEventListener(ev, e => { e.stopPropagation(); if (ev === "keydown" && e.key === "Enter" && el.id === "pesanTx") sendToDev(); })));
   $("#rpBack").onclick = () => $("#rolePick").hidden = true;
   $("#rolePick").querySelectorAll("[data-r]").forEach(b => b.onclick = () => { forcedRole = b.dataset.r; $("#rolePick").hidden = true; $("#bPlay").click(); });
   /* ganti foto profil: pilih gambar -> dipotong kotak tengah 128x128 -> disimpan di akun */
