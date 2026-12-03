@@ -371,6 +371,31 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
 .mRibbon{left:-62px;top:auto;bottom:58px;transform:rotate(35deg)}
 @media(max-width:700px){.mUser{left:10px;right:auto;top:10px;transform:none}.mUser small{display:none}.mUser b{max-width:90px}.mRibbon{display:none}}
 
+/* ===== MENU DEV BISA DI-SCROLL: judul + tab tetap, isi bergulir ===== */
+.dBox.hd.dWide{display:flex;flex-direction:column;overflow:hidden;max-height:calc(100% - 8px)}
+.dBox.hd.dWide .dHead,.dBox.hd.dWide .dTabs,.dBox.hd.dWide #dMsg{flex:none}
+#dBody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:4px 10px 8px 2px;scrollbar-width:auto;scrollbar-color:#d7192d #fff1c9}
+#dBody *{touch-action:pan-y}
+#dBody::-webkit-scrollbar{width:14px}
+#dBody::-webkit-scrollbar-track{background:#fff1c9;border:2px solid #1a1a1a;border-radius:10px}
+#dBody::-webkit-scrollbar-thumb{background:#d7192d;border:2px solid #1a1a1a;border-radius:10px}
+.hd .dPanel{min-height:0}
+/* ===== KAMERA KEAMANAN + PILIH MAP ===== */
+#camScr{background:#050a08e8;z-index:8}
+.camBox{width:760px;background:#0b1512;border:4px solid #3a5a50;border-radius:14px;color:#bfeede;padding:10px 14px;font-family:var(--fb)}
+.camHead{display:flex;align-items:center;justify-content:space-between;gap:10px;font:800 15px var(--fb);letter-spacing:.14em}
+.camHead button{font-size:13px;padding:5px 12px}
+#camInfo{flex:1;text-align:right;color:#7fe3b8;font-size:12px;letter-spacing:.06em}
+#camGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+#camGrid canvas,.mpCard canvas{position:static;inset:auto;touch-action:auto}
+#camGrid canvas{width:100%;aspect-ratio:4/3;display:block;border:3px solid #1d2f29;background:#000;border-radius:6px}
+#mapPick{z-index:85;background:radial-gradient(circle at 50% 40%,#d7192dee,#5a0a12f5)}
+.mpRow{display:flex;gap:16px;justify-content:center;margin:6px 0 4px}
+.mpCard{flex:1;max-width:280px;padding:8px 8px 10px;cursor:pointer;background:#fff;color:#1a1a1a;border:3px solid #1a1a1a;border-radius:14px 6px 16px 5px/6px 16px 5px 14px;box-shadow:3px 4px 0 #1a1a1a;font:400 18px/1.15 "Patrick Hand","Comic Sans MS",cursive;transition:transform .12s,background .12s}
+.mpCard:hover{background:#fff9d6;transform:rotate(-1deg) translateY(-2px)}
+.mpCard.on{border-color:#d7192d;box-shadow:3px 4px 0 #d7192d}
+.mpCard canvas{width:100%;display:block;background:#2a050b;border-radius:8px;margin-bottom:6px}
+.mpCard b{display:block;font:400 28px/1.05 "Gochi Hand","Patrick Hand","Comic Sans MS",cursive;color:#d7192d}
 /* ===== SKIN + MENU DEV ===== */
 .mUBtns{display:flex;flex-direction:column;gap:4px}
 .mUBtns button{padding:4px 12px;font-size:10px}
@@ -491,11 +516,6 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
 .noteBubble{position:relative;margin:4px 6px 10px;padding:9px 14px;text-align:left;background:#fff59a;border:3px solid #1a1a1a;border-radius:16px 6px 14px 6px/6px 14px 6px 16px;box-shadow:3px 4px 0 #1a1a1a;transform:rotate(.6deg);font:400 21px/1.2 "Patrick Hand","Comic Sans MS",cursive;color:#1a1a1a}
 .noteBubble b{font:400 22px "Gochi Hand",cursive;color:#d7192d}
 .dBox.hd.dWide{width:900px;padding:16px 26px 12px}
-/* MENU DEV bisa di-scroll: geser jari (HP, termasuk saat layar diputar), roda mouse, atau scrollbar */
-#devScr .dBox{touch-action:none;overscroll-behavior:contain;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#1a1a1a #fffdf3}
-#devScr .dBox::-webkit-scrollbar{width:10px}
-#devScr .dBox::-webkit-scrollbar-thumb{background:#1a1a1a;border-radius:6px}
-#devScr .dBox::-webkit-scrollbar-track{background:#fffdf3}
 .dHead{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
 .dHead h2{margin:0 0 4px;font-size:38px}
 .dTabs{display:flex;justify-content:center;gap:8px;margin:6px 0 12px}
@@ -649,6 +669,18 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
 #dXItem{flex:1;min-width:0;padding:10px 12px;border:3px solid #d7192d;border-radius:12px;font:700 15px var(--fb);background:#fff;outline:none}
 .hd .dTabs button .ic{width:1.1em;height:1.1em;vertical-align:-.2em}
 .hd .msgTag .ic{width:1.1em;height:1.1em;vertical-align:-.2em}
+
+/* PENGUMUMAN DEV di tampilan awal (menu) */
+.mAnn{position:absolute;left:14%;bottom:9.5%;width:47%;max-width:760px;z-index:2;background:#fff;color:#2b0a0d;border:4px solid #111;box-shadow:7px 7px 0 #7a0c18,0 0 22px #0007;transform:rotate(-1deg);pointer-events:none;animation:annIn .6s cubic-bezier(.2,1.5,.4,1) both}
+.mAnnH{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#d7192d;color:#fff;font:400 clamp(11px,1.5vw,16px)/1 var(--fd);letter-spacing:.14em;padding:6px 12px;border-bottom:4px solid #111}
+.mAnnH small{font:700 clamp(9px,1vw,11px) system-ui,sans-serif;letter-spacing:.05em;opacity:.92;white-space:nowrap}
+.mAnnB{padding:8px 14px 10px}
+.mAnn p{font:700 clamp(11px,1.5vw,18px)/1.3 var(--fb);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.mAnn p .ic{width:1.1em;height:1.1em;vertical-align:-.15em}
+@keyframes annIn{from{opacity:0;transform:translateY(30px) rotate(-1deg)}to{opacity:1;transform:rotate(-1deg)}}
+.mAnn .annX{pointer-events:auto;cursor:pointer;margin-left:auto;font:800 clamp(9px,1vw,12px) system-ui,sans-serif;letter-spacing:.06em;color:#d7192d;background:#fff;border:2px solid #111;border-radius:99px;padding:3px 10px;box-shadow:0 2px 0 #0006}
+.mAnn .annX:hover{background:#ffe14a}
+@media(max-width:700px){.mAnn{left:2%;width:56%}}
 </style>
 </head>
 <body>
@@ -694,6 +726,7 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
   <button class="mb" id="bPlay"><span>PLAY</span><small>はじめる · MULAI</small></button>
   <button class="mb" id="bOpt"><span>OPTION</span><small>設定 · CARA MAIN</small></button>
   <button class="mb" id="bQuit"><span>QUIT</span><small>終 · KELUAR</small></button>
+  <div class="mAnn" id="mAnn" hidden><div class="mAnnH"><span>📢 PENGUMUMAN</span><small id="mAnnTm"></small><button id="mAnnX" class="annX"></button></div><div class="mAnnB"><p id="mAnnTx"></p></div></div>
   <div class="optp" id="optP" hidden><div class="box"><h2 id="optT"></h2><div id="optB"></div><div class="row"><button id="optBack" class="alt">Kembali</button></div></div></div>
 </div>
 
@@ -701,6 +734,11 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
   <h2 id="taskTitle"></h2><p id="taskHint"></p>
   <div id="pad"></div>
   <div class="row"><button id="taskClose" class="alt">Tutup</button></div>
+</div></div>
+
+<div class="screen" id="camScr" hidden><div class="box camBox">
+  <div class="camHead"><b>KAMERA KEAMANAN</b><span id="camInfo"></span><button id="camClose" class="alt">TUTUP (E)</button></div>
+  <div id="camGrid"></div>
 </div></div>
 
 <div class="screen" id="meet" hidden><div class="box">
@@ -740,6 +778,11 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
   <small class="uKick" id="sWallet"></small><h2>ITEM KARAKTER</h2><div id="sGrid"></div>
   <div class="row"><button id="sBack" class="alt">TUTUP</button></div></div></div>
 
+<div class="screen" id="mapPick" hidden><div class="box uBox hd" style="width:640px">
+  <small class="uKick">PILIH ARENA</small><h2>PILIH MAP</h2>
+  <div class="mpRow" id="mpRow"></div>
+  <div class="row"><button id="mpBack" class="alt">BATAL</button></div></div></div>
+
 <div class="screen" id="rolePick" hidden><div class="box uBox">
   <small class="uKick">MODE DEV · BEBAS PILIH ROLE</small><h2>PILIH ROLE</h2>
   <div class="rpRow"><button data-r="crew">CREWMATE</button><button data-r="imp" class="rpImp">IMPOSTOR</button><button data-r="random" class="alt">ACAK</button></div>
@@ -747,7 +790,8 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
 
 <div class="screen" id="devScr" hidden><div class="box uBox dBox hd dWide">
   <div class="dHead"><div><small class="uKick">KHUSUS AKUN RYNNSHIKI</small><br><h2>MENU DEV</h2></div><button id="dBack" class="alt">TUTUP</button></div>
-  <div class="dTabs" id="dTabs"><button data-t="fit"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear" xlink:href="#i-gear"/></svg> FITUR</button><button data-t="give"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gift" xlink:href="#i-gift"/></svg> KASIH</button><button data-t="data"><svg class="ic" viewBox="0 0 24 24"><use href="#i-clipboard" xlink:href="#i-clipboard"/></svg> DATA</button><button data-t="ban"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ban" xlink:href="#i-ban"/></svg> BAN</button><button data-t="un"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check" xlink:href="#i-check"/></svg> UNBAN</button><button data-t="msg"><svg class="ic" viewBox="0 0 24 24"><use href="#i-mail" xlink:href="#i-mail"/></svg> PESAN <span id="dInCount"></span></button><button data-t="item"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gift" xlink:href="#i-gift"/></svg> ITEM</button><button data-t="tool"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear" xlink:href="#i-gear"/></svg> ALAT</button><button data-t="log"><svg class="ic" viewBox="0 0 24 24"><use href="#i-clipboard" xlink:href="#i-clipboard"/></svg> LOG</button></div>
+  <div class="dTabs" id="dTabs"><button data-t="fit"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear" xlink:href="#i-gear"/></svg> FITUR</button><button data-t="give"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gift" xlink:href="#i-gift"/></svg> KASIH</button><button data-t="data"><svg class="ic" viewBox="0 0 24 24"><use href="#i-clipboard" xlink:href="#i-clipboard"/></svg> DATA</button><button data-t="ban"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ban" xlink:href="#i-ban"/></svg> BAN</button><button data-t="un"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check" xlink:href="#i-check"/></svg> UNBAN</button><button data-t="msg"><svg class="ic" viewBox="0 0 24 24"><use href="#i-mail" xlink:href="#i-mail"/></svg> PESAN <span id="dInCount"></span></button><button data-t="item"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gift" xlink:href="#i-gift"/></svg> ITEM</button><button data-t="ann">PENGUMUMAN</button><button data-t="tool"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear" xlink:href="#i-gear"/></svg> ALAT</button><button data-t="log"><svg class="ic" viewBox="0 0 24 24"><use href="#i-clipboard" xlink:href="#i-clipboard"/></svg> LOG</button></div>
+  <div id="dBody">
   <div class="dPanel" data-p="fit"><div id="dTog"></div></div>
   <div class="dPanel" data-p="give" hidden>
     <div class="dGive"><input id="dGTo" maxlength="12" autocomplete="off" placeholder="Nama pemain"><input id="dGAmt" type="number" min="1" step="1" inputmode="numeric" placeholder="Jumlah"></div>
@@ -772,18 +816,25 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
   </div>
   <div class="dPanel" data-p="un" hidden><div id="dUnList" class="dList"></div><div class="pager" id="pgUn"></div></div>
   <div class="dPanel" data-p="msg" hidden><div id="dInbox" class="dList"></div><div class="pager" id="pgMsg"></div></div>
+  <div class="dPanel" data-p="ann" hidden>
+    <p class="hint">Tulis pesan untuk SEMUA pemain. Pesan tampil di kartu pengumuman di menu awal.</p>
+    <input id="dXText" maxlength="200" autocomplete="off" placeholder="Ketik pengumuman di sini...">
+    <p class="hint" id="dXCnt">0 / 200</p>
+    <div class="dGBtns"><button id="dXBcast">KIRIM PENGUMUMAN</button><button id="dXAnnClr" class="alt">HAPUS PENGUMUMAN</button></div>
+    <p class="hint" id="dXAnnNow"></p>
+    <p class="hint">KIRIM langsung terkirim (atau tekan Enter). HAPUS minta tekan dua kali dan menghapus pengumuman dari semua pemain.</p>
+  </div>
     <div class="dPanel" data-p="tool" hidden>
     <div class="dAdd"><input id="dXTo" maxlength="12" autocomplete="off" placeholder="Nama pemain (untuk reset / mute / item)"></div>
     <div class="dGBtns"><button id="dXReset" class="alt">RESET AKUN</button><button id="dXMute" class="alt">MUTE</button><button id="dXUnmute" class="alt">UNMUTE</button></div>
     <div class="dAdd" style="margin-top:12px"><select id="dXItem"></select><button id="dXGive">KASIH ITEM</button></div>
-    <input id="dXText" maxlength="120" autocomplete="off" placeholder="Pesan untuk SEMUA pemain...">
-    <div class="dGBtns"><button id="dXBcast">KIRIM KE SEMUA</button></div>
-    <p class="hint">RESET AKUN = koin 100, DM 10, statistik 0, unlimited dicabut (item, PIN, dan foto tetap). MUTE = pemain tidak bisa kirim PESAN ke DEV. KASIH ITEM = item langsung masuk koleksi pemain. KIRIM KE SEMUA = pesan masuk ke kotak PESAN semua pemain (kecuali yang di-ban). Tombol berbahaya minta tekan dua kali.</p>
+    <p class="hint">RESET AKUN = koin 100, DM 10, statistik 0, unlimited dicabut (item, PIN, dan foto tetap). MUTE = pemain tidak bisa kirim PESAN ke DEV. KASIH ITEM = item langsung masuk koleksi pemain. PESAN PENGUMUMAN = teks tampil di tampilan awal (menu) semua pemain sampai dihapus dengan HAPUS PENGUMUMAN. Tombol berbahaya minta tekan dua kali.</p>
   </div>
   <div class="dPanel" data-p="log" hidden>
     <div id="dLogList" class="dList"></div><div class="pager" id="pgLog"></div>
     <div class="dGBtns"><button id="dLogClr" class="alt">HAPUS LOG</button></div>
-    <p class="hint">Riwayat tindakan DEV (kasih, kurangi, set, unlimited, ban, reset, mute, item, kirim ke semua). Tersimpan di browser ini saja, maksimal 200 catatan terakhir.</p>
+    <p class="hint">Riwayat tindakan DEV (kasih, kurangi, set, unlimited, ban, reset, mute, item, pengumuman). Tersimpan di browser ini saja, maksimal 200 catatan terakhir.</p>
+  </div>
   </div>
   <p id="dMsg"></p>
 </div></div>
@@ -866,46 +917,113 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-/* ===== PETA ===== */
-const NAMES = ["Reactor","Engine","Navigation","Weapons","Shields","MedBay","Lab","Cafeteria","Storage","Security","Electrical","Garden","Comm Relay","Dojo","Dock"];
-const POS = [[60,760],[60,60],[1100,60],[2140,60],[2140,520],[580,520],[60,380],[1100,520],[580,980],[1620,520],[60,1420],[1100,980],[2140,980],[1100,1420],[1620,1200]];
-const ROOMS = NAMES.map((name, i) => ({name, x: POS[i][0], y: POS[i][1], w: 360, h: 270}));
-const MAPW = 2560, MAPH = 1750;
+/* ===== PETA (bisa ganti map: MAPS + loadMap) ===== */
+const inRect = (x, y, r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+let NAMES, POS, ROOMS, MAPW = 2560, MAPH = 1750, LINKS, AREAS, SPOTS, BUTTON, VENTS, REACTOR, LIGHTS, SOLIDS = [], CAMS = [], CAMCON, THEMES, RING_SKIP = -1, curMapId = "hokage";
+const HALLS = [], CORNER = {}, WALLS = [];
 const center = i => ({x: ROOMS[i].x + 180, y: ROOMS[i].y + 135});
-/* Peta "Kapal Hokage": Cafeteria jadi pusat, lorong lurus + siku, bukan kotak-kotak sama rata */
-const LINKS = [[1,2],[1,6],[6,5],[6,0],[2,7],[2,3],[5,7],[7,9],[7,11],[0,8],[0,10],[5,8],[8,11],[10,13],[11,13],[3,4],[9,4],[4,12],[11,12],[9,14],[14,13]];
-const HALLS = [], CORNER = {};
-LINKS.forEach(([a, b]) => {
-  const p = center(a), q = center(b);
-  if (p.x === q.x) HALLS.push({x: p.x - 45, y: Math.min(p.y, q.y) - 45, w: 90, h: Math.abs(q.y - p.y) + 90});
-  else if (p.y === q.y) HALLS.push({x: Math.min(p.x, q.x) - 45, y: p.y - 45, w: Math.abs(q.x - p.x) + 90, h: 90});
-  else {
-    const c = {x: q.x, y: p.y}; CORNER[a + "-" + b] = c;
-    HALLS.push({x: Math.min(p.x, c.x) - 45, y: p.y - 45, w: Math.abs(c.x - p.x) + 90, h: 90});
-    HALLS.push({x: c.x - 45, y: Math.min(c.y, q.y) - 45, w: 90, h: Math.abs(q.y - c.y) + 90});
-  }
-});
 const hop = (a, b) => CORNER[a + "-" + b] || CORNER[b + "-" + a];
-const AREAS = [...ROOMS, ...HALLS];
 const OLDPOS = i => [60 + (i % 5) * 560, 60 + Math.floor(i / 5) * 520];
 const mapOld = (x, y) => { for (let i = 0; i < 15; i++) { const [ox, oy] = OLDPOS(i); if (x >= ox && x <= ox + 360 && y >= oy && y <= oy + 270) return [ROOMS[i].x + x - ox, ROOMS[i].y + y - oy]; } return [x, y]; };
-const SPOTS = [
-  [0,70,60,"Kalibrasi inti","pad"],[0,290,50,"Atur katup","timing"],[1,90,200,"Putar turbin","timing"],[1,280,70,"Isi bahan bakar","hold"],
-  [2,100,70,"Susun peta bintang","simon"],[2,290,200,"Arahkan kompas","slide"],[3,80,200,"Kalibrasi senjata","pad"],[3,280,70,"Bersihkan meriam","hold"],
-  [4,90,70,"Aktifkan perisai","wire"],[4,290,210,"Sinkron frekuensi","slide"],[5,190,200,"Scan medis","hold"],[5,290,70,"Racik sampel","simon"],
-  [6,80,70,"Campur ramuan","slide"],[6,280,210,"Analisis DNA","wire"],[7,60,220,"Isi suplai","pad"],[7,310,220,"Buang sampah","hold"],
-  [8,80,70,"Susun peti","simon"],[8,290,200,"Cek inventaris","pad"],[9,190,70,"Cek CCTV","timing"],[9,300,210,"Reset alarm","pad"],
-  [10,70,60,"Sambung kabel","wire"],[10,300,100,"Reset sekring","timing"],[11,100,200,"Siram tanaman","hold"],[11,290,80,"Panen buah","simon"],
-  [12,260,60,"Arahkan antena","slide"],[12,90,200,"Unggah data","hold"],[13,190,70,"Latihan chakra","timing"],[13,300,210,"Segel jutsu","simon"],
-  [14,80,210,"Muat kargo","pad"],[14,290,70,"Sambung kabel","wire"]
-].map(([room, dx, dy, name, type]) => ({room, x: ROOMS[room].x + dx, y: ROOMS[room].y + dy, name, type}));
-const BUTTON = {x: ROOMS[7].x + 180, y: ROOMS[7].y + 135};
-const V = (room, dx, dy, to) => ({x: ROOMS[room].x + dx, y: ROOMS[room].y + dy, to, room});
-const VENTS = [V(0,50,215,1), V(6,310,45,0), V(3,310,215,3), V(14,300,225,2), V(4,50,215,5), V(11,190,60,4), V(5,60,60,7), V(2,310,60,6)];
-const REACTOR = [{x:ROOMS[0].x+70,y:ROOMS[0].y+210,room:0},{x:ROOMS[0].x+290,y:ROOMS[0].y+210,room:0}];
-const LIGHTS = {x:ROOMS[10].x+180,y:ROOMS[10].y+250,room:10};
+const MAPS = {
+  /* Peta "Kapal Hokage": Cafeteria jadi pusat, lorong lurus + siku, bukan kotak-kotak sama rata */
+  hokage: {
+    title: "KAPAL HOKAGE", sub: "Cafeteria di tengah, lorong siku-siku", enter: "MEMASUKI STASIUN AEGIS-09", w: 2560, h: 1750,
+    names: ["Reactor","Engine","Navigation","Weapons","Shields","MedBay","Lab","Cafeteria","Storage","Security","Electrical","Garden","Comm Relay","Dojo","Dock"],
+    pos: [[60,760],[60,60],[1100,60],[2140,60],[2140,520],[580,520],[60,380],[1100,520],[580,980],[1620,520],[60,1420],[1100,980],[2140,980],[1100,1420],[1620,1200]],
+    links: [[1,2],[1,6],[6,5],[6,0],[2,7],[2,3],[5,7],[7,9],[7,11],[0,8],[0,10],[5,8],[8,11],[10,13],[11,13],[3,4],[9,4],[4,12],[11,12],[9,14],[14,13]],
+    spots: [
+      [0,70,60,"Kalibrasi inti","pad"],[0,290,50,"Atur katup","timing"],[1,90,200,"Putar turbin","timing"],[1,280,70,"Isi bahan bakar","hold"],
+      [2,100,70,"Susun peta bintang","simon"],[2,290,200,"Arahkan kompas","slide"],[3,80,200,"Kalibrasi senjata","pad"],[3,280,70,"Bersihkan meriam","hold"],
+      [4,90,70,"Aktifkan perisai","wire"],[4,290,210,"Sinkron frekuensi","slide"],[5,190,200,"Scan medis","hold"],[5,290,70,"Racik sampel","simon"],
+      [6,80,70,"Campur ramuan","slide"],[6,280,210,"Analisis DNA","wire"],[7,60,220,"Isi suplai","pad"],[7,310,220,"Buang sampah","hold"],
+      [8,80,70,"Susun peti","simon"],[8,290,200,"Cek inventaris","pad"],[9,190,70,"Cek CCTV","timing"],[9,300,210,"Reset alarm","pad"],
+      [10,70,60,"Sambung kabel","wire"],[10,300,100,"Reset sekring","timing"],[11,100,200,"Siram tanaman","hold"],[11,290,80,"Panen buah","simon"],
+      [12,260,60,"Arahkan antena","slide"],[12,90,200,"Unggah data","hold"],[13,190,70,"Latihan chakra","timing"],[13,300,210,"Segel jutsu","simon"],
+      [14,80,210,"Muat kargo","pad"],[14,290,70,"Sambung kabel","wire"]],
+    vents: [[0,50,215,1],[6,310,45,0],[3,310,215,3],[14,300,225,2],[4,50,215,5],[11,190,60,4],[5,60,60,7],[2,310,60,6]],
+    button: 7, reactor: {room: 0, pts: [[70,210],[290,210]]}, lights: [10,180,250],
+    themes: ["core","core","dish","crates","servers","beds","tanks","cafe","crates","monitors","servers","garden","dish","mat","crates"], ringSkip: 1,
+    cams: [7,5,6,13,11,8], camcon: [9,80,200],
+    solids: () => [[212,68,56,40],[870,62,90,32],[1315,62,56,36],[1400,62,56,36],[72,582,110,30],[288,582,34,30],[645,582,95,30],[870,582,90,30],[1442,582,56,36]]
+      .map(([x, y, w, h]) => { const [nx, ny] = mapOld(x, y); return {x: nx, y: ny, w, h}; })
+  },
+  /* Peta "Markas Bulan": Hub di tengah, empat cabang, rute memutar lewat Engine */
+  bulan: {
+    title: "MARKAS BULAN", sub: "Hub pusat, empat cabang, banyak jalan pintas", enter: "MEMASUKI MARKAS BULAN LUNA-7", w: 2560, h: 1780,
+    names: ["Landing Pad","Observatory","Command","Armory","Dome","Clinic","Hub","Security","Reactor","Lab","Storage","Comm Relay","Electrical","Dojo","Engine"],
+    pos: [[60,60],[580,60],[1100,60],[1620,60],[2140,60],[60,520],[1100,520],[2140,520],[60,980],[580,980],[1620,980],[2140,980],[580,1440],[1620,1440],[1100,980]],
+    links: [[0,1],[1,2],[2,3],[3,4],[0,5],[2,6],[4,7],[5,6],[6,7],[5,8],[6,14],[7,11],[8,9],[9,14],[14,10],[10,11],[9,12],[10,13],[12,13]],
+    spots: [
+      [0,80,210,"Muat kargo","pad"],[0,310,120,"Isi bahan bakar","hold"],[1,90,200,"Susun peta bintang","simon"],[1,290,210,"Arahkan kompas","slide"],
+      [2,80,200,"Sinkron frekuensi","slide"],[2,290,200,"Reset alarm","pad"],[3,80,200,"Kalibrasi senjata","pad"],[3,290,200,"Bersihkan meriam","hold"],
+      [4,90,200,"Siram tanaman","hold"],[4,290,200,"Panen buah","simon"],[5,190,210,"Scan medis","hold"],[5,300,70,"Racik sampel","simon"],
+      [6,60,220,"Isi suplai","pad"],[6,310,220,"Buang sampah","hold"],[7,60,200,"Cek CCTV","timing"],[7,300,200,"Aktifkan perisai","wire"],
+      [8,70,60,"Kalibrasi inti","pad"],[8,290,60,"Atur katup","timing"],[9,80,200,"Campur ramuan","slide"],[9,290,200,"Analisis DNA","wire"],
+      [10,80,200,"Susun peti","simon"],[10,290,200,"Cek inventaris","pad"],[11,260,60,"Arahkan antena","slide"],[11,90,200,"Unggah data","hold"],
+      [12,70,60,"Sambung kabel","wire"],[12,300,100,"Reset sekring","timing"],[13,190,70,"Latihan chakra","timing"],[13,300,210,"Segel jutsu","simon"],
+      [14,90,200,"Putar turbin","timing"],[14,290,70,"Sambung kabel","wire"]],
+    vents: [[0,300,225,1],[8,190,225,0],[2,320,120,3],[7,60,60,2],[4,40,100,5],[6,310,60,4],[11,60,60,7],[13,60,215,6]],
+    button: 6, reactor: {room: 8, pts: [[70,210],[290,210]]}, lights: [12,180,250],
+    themes: ["crates","dish","monitors","crates","garden","beds","cafe","monitors","core","tanks","crates","dish","servers","mat","servers"], ringSkip: -1,
+    cams: [6,5,9,13,4,10], camcon: [7,180,200],
+    solids: () => [[ROOMS[8].x + 153, ROOMS[8].y + 8, 54, 40], [ROOMS[6].x + 251, ROOMS[6].y + 3, 88, 28]].map(([x, y, w, h]) => ({x, y, w, h}))
+  }
+};
+/* hitung kamar + lorong sebuah map (dipakai loadMap dan pratinjau di menu PILIH MAP) */
+function layout(m) {
+  const rooms = m.names.map((name, i) => ({name, x: m.pos[i][0], y: m.pos[i][1], w: 360, h: 270})), halls = [], corner = {};
+  const ctr = i => ({x: rooms[i].x + 180, y: rooms[i].y + 135});
+  m.links.forEach(([a, b]) => {
+    const p = ctr(a), q = ctr(b);
+    if (p.x === q.x) halls.push({x: p.x - 45, y: Math.min(p.y, q.y) - 45, w: 90, h: Math.abs(q.y - p.y) + 90});
+    else if (p.y === q.y) halls.push({x: Math.min(p.x, q.x) - 45, y: p.y - 45, w: Math.abs(q.x - p.x) + 90, h: 90});
+    else {
+      const c = {x: q.x, y: p.y}; corner[a + "-" + b] = c;
+      halls.push({x: Math.min(p.x, c.x) - 45, y: p.y - 45, w: Math.abs(c.x - p.x) + 90, h: 90});
+      halls.push({x: c.x - 45, y: Math.min(c.y, q.y) - 45, w: 90, h: Math.abs(q.y - c.y) + 90});
+    }
+  });
+  return {rooms, halls, corner};
+}
+function buildWalls() {
+  WALLS.length = 0;
+  for (const r of AREAS) for (const side of ["back","front","left","right"]) {
+    const horiz = side === "back" || side === "front", len = horiz ? r.w : r.h;
+    let start = null;
+    for (let t = 0; t <= len; t += 5) {
+      const x = horiz ? r.x + Math.min(len - 1, Math.max(1, t)) : side === "left" ? r.x - 2 : r.x + r.w + 2;
+      const y = horiz ? (side === "back" ? r.y - 2 : r.y + r.h + 2) : r.y + Math.min(len - 1, Math.max(1, t));
+      const open = AREAS.some(a => inRect(x, y, a));
+      if (!open && start === null) start = t;
+      if (start !== null && (open || t + 5 > len)) {
+        const end = open ? t - 2 : len, mid = (start + end) / 2, L = end - start;
+        const h = side === "back" ? 66 : side === "front" ? 13 : 30;
+        if (L > 6) WALLS.push(horiz ? {x: r.x + mid, z: side === "back" ? r.y - 5 : r.y + r.h + 5, w: L + 8, dp: 10, h}
+                                    : {x: side === "left" ? r.x - 5 : r.x + r.w + 5, z: r.y + mid, w: 10, dp: L + 8, h});
+        start = null;
+      }
+    }
+  }
+}
+function loadMap(id) {
+  curMapId = MAPS[id] ? id : "hokage"; const m = MAPS[curMapId], L = layout(m);
+  NAMES = m.names; POS = m.pos; ROOMS = L.rooms; MAPW = m.w; MAPH = m.h; LINKS = m.links;
+  HALLS.length = 0; HALLS.push(...L.halls); for (const k in CORNER) delete CORNER[k]; Object.assign(CORNER, L.corner);
+  AREAS = [...ROOMS, ...HALLS];
+  SPOTS = m.spots.map(([room, dx, dy, name, type]) => ({room, x: ROOMS[room].x + dx, y: ROOMS[room].y + dy, name, type}));
+  BUTTON = {x: ROOMS[m.button].x + 180, y: ROOMS[m.button].y + 135};
+  VENTS = m.vents.map(([room, dx, dy, to]) => ({x: ROOMS[room].x + dx, y: ROOMS[room].y + dy, to, room}));
+  REACTOR = m.reactor.pts.map(([dx, dy]) => ({x: ROOMS[m.reactor.room].x + dx, y: ROOMS[m.reactor.room].y + dy, room: m.reactor.room}));
+  LIGHTS = {x: ROOMS[m.lights[0]].x + m.lights[1], y: ROOMS[m.lights[0]].y + m.lights[2], room: m.lights[0]};
+  THEMES = m.themes; RING_SKIP = m.ringSkip;
+  CAMS = m.cams; CAMCON = {x: ROOMS[m.camcon[0]].x + m.camcon[1], y: ROOMS[m.camcon[0]].y + m.camcon[2], room: m.camcon[0]};
+  SOLIDS = m.solids();
+  buildWalls();
+  try { localStorage.setItem("animesuss_map", curMapId); } catch (e) {}
+}
+loadMap("hokage");
 
-const inRect = (x, y, r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
 const walkable = (x, y) => [[-12,-12],[12,-12],[-12,12],[12,12]].every(([dx, dy]) => AREAS.some(r => inRect(x + dx, y + dy, r)));
 const roomAt = e => ROOMS.findIndex(r => inRect(e.x, e.y, r));
 const nearestRoom = e => ROOMS.map((_, i) => i).sort((a, b) => dist(e, center(a)) - dist(e, center(b)))[0];
@@ -944,7 +1062,7 @@ function newGame(choice) {
   G = {mode: "play", t: 0, people, me: people[0], bodies: [], sab: null, sabCd: 25, button: 1, buttonCd: 15,
     tasks: shuffle([...SPOTS]).slice(0, 5).map(s => ({...s, done: false})), doneCount: 0, openTask: null, note: "", noteT: 0};
   if (USER) people[0].name = USER.name;
-  spawn();
+  spawn(); cam = {x: BUTTON.x, y: BUTTON.y}; closeCams();
   ["#menu","#end","#meet","#task"].forEach(s => $(s).hidden = true);
   $("#hud").hidden = $("#actions").hidden = false;
   $("#reveal").hidden = true;
@@ -1107,8 +1225,11 @@ const nearTask = () => !G.me.imp && G.tasks.find(t => !t.done && dist(G.me, t) <
 const nearButton = () => G.me.alive && dist(G.me, BUTTON) < 70 && G.button > 0 && G.buttonCd <= 0 && !G.sab;
 const nearPrey = () => G.me.imp && G.me.alive && G.me.cd <= 0 && alive().find(o => !o.imp && dist(G.me, o) < 65);
 const nearVent = () => G.me.imp && G.me.alive && VENTS.find(v => dist(G.me, v) < 55);
+const nearCam = () => G.me.alive !== undefined && dist(G.me, CAMCON) < 55;
+const camUp = () => !$("#camScr").hidden;
 
 function update(dt) {
+  if (G.mode !== "play" && camUp()) closeCams();
   if (G.mode === "meet") return meetTick(dt);
   if (G.mode === "intro") {
     G.introT -= dt;
@@ -1122,7 +1243,7 @@ function update(dt) {
   const me = G.me;
   if (me.imp) me.cd -= dt;
 
-  if ($("#task").hidden && !me.vfx) {
+  if ($("#task").hidden && !me.vfx && !camUp()) {
     let dx = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0);
     let dy = (keys.s || keys.arrowdown ? 1 : 0) - (keys.w || keys.arrowup ? 1 : 0);
     if (stick) { dx = (stick.x - stick.ox) / 45; dy = (stick.y - stick.oy) / 45; }
@@ -1373,9 +1494,55 @@ function resume() {
 /* ===== KONTROL ===== */
 function use() {
   if (G.mode !== "play" || !$("#task").hidden) return;
+  if (camUp()) return closeCams();
   const t = nearTask();
   if (t) return openTask(t);
-  if (nearButton()) { G.button--; startMeeting(G.me, null); }
+  if (nearButton()) { G.button--; startMeeting(G.me, null); return; }
+  if (nearCam()) openCams();
+}
+/* ===== KAMERA KEAMANAN (konsol di ruang Security) ===== */
+const camCtx = [];
+function openCams() {
+  G.camOn = true; keys = {}; stick = null;
+  const g = $("#camGrid"); g.replaceChildren(); camCtx.length = 0;
+  CAMS.forEach(() => { const c = document.createElement("canvas"); c.width = 240; c.height = 180; g.append(c); camCtx.push(c.getContext("2d")); });
+  $("#camScr").hidden = false;
+}
+function closeCams() { $("#camScr").hidden = true; if (G) G.camOn = false; }
+function drawCams(t) {
+  if (!G.people) return;
+  const W = 240, H = 180, k = .62, dark = G.sab?.type === "light";
+  let seen = 0;
+  CAMS.forEach((ri, n) => {
+    const c = camCtx[n]; if (!c) return;
+    const r = ROOMS[ri], ox = (W - r.w * k) / 2, oy = (H - r.h * k) / 2 + 4;
+    c.fillStyle = "#0a1814"; c.fillRect(0, 0, W, H);
+    c.fillStyle = "#5f7f74"; c.fillRect(ox, oy, r.w * k, r.h * k);
+    c.strokeStyle = "#ffffff1c"; c.lineWidth = 1; c.beginPath();
+    for (let x = 0; x <= r.w; x += 45) { c.moveTo(ox + x * k, oy); c.lineTo(ox + x * k, oy + r.h * k); }
+    for (let y = 0; y <= r.h; y += 45) { c.moveTo(ox, oy + y * k); c.lineTo(ox + r.w * k, oy + y * k); }
+    c.stroke();
+    c.strokeStyle = "#cfeee3"; c.lineWidth = 3; c.strokeRect(ox, oy, r.w * k, r.h * k);
+    for (const sp of SPOTS) if (sp.room === ri) { c.fillStyle = "#3b514a"; c.fillRect(ox + (sp.x - r.x) * k - 6, oy + (sp.y - r.y) * k - 12, 12, 8); }
+    const bean = (x, y, col, dead) => {
+      c.fillStyle = col; c.beginPath();
+      if (dead) { c.ellipse(x, y + 3, 9, 4.5, 0, 0, 7); c.fill(); c.fillStyle = "#fff"; c.fillRect(x - 1, y - 2, 2, 5); c.beginPath(); c.arc(x, y - 3, 2.4, 0, 7); c.fill(); return; }
+      c.ellipse(x, y, 6.5, 9, 0, 0, 7); c.fill();
+      c.fillStyle = "#cfefff"; c.beginPath(); c.ellipse(x + 2.5, y - 3, 4, 2.7, 0, 0, 7); c.fill();
+    };
+    for (const b of G.bodies) if (inRect(b.x, b.y, r)) bean(ox + (b.x - r.x) * k, oy + (b.y - r.y) * k, G.people[b.id].color, true);
+    for (const q of G.people) if (q.alive && !q.vfx && inRect(q.x, q.y, r)) { bean(ox + (q.x - r.x) * k, oy + (q.y - r.y) * k, q.color, false); seen++; }
+    c.fillStyle = dark ? "#00000088" : "#22ffaa18"; c.fillRect(0, 0, W, H);
+    c.fillStyle = "#0000002e"; for (let y = 0; y < H; y += 3) c.fillRect(0, y, W, 1);
+    c.fillStyle = "#ffffff55"; for (let i = 0; i < 36; i++) c.fillRect(Math.random() * W, Math.random() * H, 2, 1);
+    const g = c.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * .95); g.addColorStop(0, "#0000"); g.addColorStop(1, "#000000b0");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.font = "bold 12px monospace"; c.textBaseline = "top"; c.fillStyle = "#e6fff6"; c.fillText("CAM " + (n + 1) + " · " + r.name.toUpperCase(), 7, 6);
+    if (Math.sin(t * 4) > -.3) { c.fillStyle = "#ff3b30"; c.beginPath(); c.arc(W - 14, 13, 4, 0, 7); c.fill(); }
+    const tm = Math.floor(G.t || 0); c.fillStyle = "#e6fff6"; c.fillText(String(Math.floor(tm / 60)).padStart(2, "0") + ":" + String(tm % 60).padStart(2, "0"), 7, H - 17);
+  });
+  const e = $("#camInfo"), txt = seen ? "Terdeteksi " + seen + " orang" : "Tidak ada gerakan";
+  if (e.textContent !== txt) e.textContent = txt;
 }
 const report = () => { const b = G.mode === "play" && nearBody(); if (b) startMeeting(G.me, b); };
 const attack = () => { const v = G.mode === "play" && nearPrey(); if (v) { Object.assign(G.me, {x: v.x, y: v.y}); kill(G.me, v); } };
@@ -1489,6 +1656,7 @@ for (const [id, act] of [["#bUse", use], ["#bReport", report], ["#bKill", attack
   $(id).onpointerdown = e => { e.preventDefault(); act(); };
 $("#reveal").onpointerdown = () => { if (G.mode === "intro" && G.introT < INTRO - 1.2) endReveal(); };
 $("#taskClose").onclick = () => $("#task").hidden = true;
+$("#camClose").onclick = closeCams;
 $("#bAccuse").onclick = accuse;
 $("#bGo").onclick = startVote;
 $("#bSkip").onclick = () => castVote("skip");
@@ -1497,8 +1665,9 @@ $("#bAgain").onclick = () => { $("#end").hidden = true; $("#menu").hidden = fals
 initFlow();
 addEventListener("keydown", e => {
   const k = e.key.toLowerCase(); keys[k] = true;
-  if (k.startsWith("arrow")) e.preventDefault();
+  if (k.startsWith("arrow") && G.mode === "play") e.preventDefault();
   if (e.repeat) return;
+  if (camUp()) { if (k === "e" || k === "escape") closeCams(); return; }
   if (k === "e") use(); if (k === "r") report(); if (k === "q") attack(); if (k === "v") vent();
 });
 addEventListener("keyup", e => keys[e.key.toLowerCase()] = false);
@@ -1717,26 +1886,6 @@ const hatMesh = (() => {
 
 /* ===== DUNIA ===== */
 const RED = "#d7192d", ORG = "#ff7a00", WHT = "#fff6ee", DRK = "#5a1620", GRY = "#c9b3ad";
-const WALLS = [];
-for (const r of AREAS) for (const side of ["back","front","left","right"]) {
-  const horiz = side === "back" || side === "front", len = horiz ? r.w : r.h;
-  let start = null;
-  for (let t = 0; t <= len; t += 5) {
-    const x = horiz ? r.x + Math.min(len - 1, Math.max(1, t)) : side === "left" ? r.x - 2 : r.x + r.w + 2;
-    const y = horiz ? (side === "back" ? r.y - 2 : r.y + r.h + 2) : r.y + Math.min(len - 1, Math.max(1, t));
-    const open = AREAS.some(a => inRect(x, y, a));
-    if (!open && start === null) start = t;
-    if (start !== null && (open || t + 5 > len)) {
-      const end = open ? t - 2 : len, mid = (start + end) / 2, L = end - start;
-      const h = side === "back" ? 66 : side === "front" ? 13 : 30;
-      if (L > 6) WALLS.push(horiz ? {x: r.x + mid, z: side === "back" ? r.y - 5 : r.y + r.h + 5, w: L + 8, dp: 10, h}
-                                  : {x: side === "left" ? r.x - 5 : r.x + r.w + 5, z: r.y + mid, w: 10, dp: L + 8, h});
-      start = null;
-    }
-  }
-}
-const SOLIDS = [[212,68,56,40],[870,62,90,32],[1315,62,56,36],[1400,62,56,36],[72,582,110,30],[288,582,34,30],[645,582,95,30],[870,582,90,30],[1442,582,56,36]]
-  .map(([x, y, w, h]) => { const [nx, ny] = mapOld(x, y); return {x: nx, y: ny, w, h}; });
 const solid = (x, y) => SOLIDS.some(r => x > r.x - 10 && x < r.x + r.w + 10 && y > r.y - 10 && y < r.y + r.h + 10);
 const STARS = Array.from({length: 260}, () => [rnd(-500, 2100), rnd(-420, -150), rnd(-600, 1500), rnd(2, 6)]);
 
@@ -1754,9 +1903,9 @@ function world(t) {
   }
   ROOMS.forEach((r, i) => { // pilar sudut dan cincin lantai
     for (const x of [r.x + 2, r.x + r.w - 2]) { d(cyl, x, 38, r.y + 2, 18, 76, 18, RED); d(sphere, x, 80, r.y + 2, 12, 12, 12, ORG, {emit: 1}); }
-    if (i !== 1) d(torus, r.x + 180, .6, r.y + 150, 120, 20, 120, ORG, {emit: .8, noShadow: 1});
+    if (i !== RING_SKIP) d(torus, r.x + 180, .6, r.y + 150, 120, 20, 120, ORG, {emit: .8, noShadow: 1});
   });
-  const TH = ["core","core","dish","crates","servers","beds","tanks","cafe","crates","monitors","servers","garden","dish","mat","crates"];
+  const TH = THEMES;
   ROOMS.forEach((r, i) => {
     const x = r.x, y = r.y, th = TH[i];
     if (th === "core") {
@@ -1806,7 +1955,12 @@ function world(t) {
   for (const v of VENTS) { d(cube, v.x, 1, v.y, 46, 2.5, 30, DRK); for (let i = -15; i <= 15; i += 10) d(cube, v.x + i, 2.6, v.y, 4, 1.5, 24, "#1c0509");
     if (G.people && G.people.some(q => q.vfx && Math.hypot(q.x - v.x, q.y - v.y) < 40)) { const k = (t*3) % 1; d(torus, v.x, 6 + k*30, v.y, 50 + k*40, 14, 50 + k*40, ORG, {emit: 1, alpha: 1 - k, noShadow: 1}); } }
   for (const s of SPOTS) { d(cube, s.x, 9, s.y - 24, 28, 18, 14, GRY); d(cube, s.x, 21, s.y - 23, 26, 3, 16, DRK, {rx: .4}); d(cube, s.x, 23.5, s.y - 22, 18, 2, 9, "#ffb36b", {rx: .4, emit: .8}); }
-  for (const s of [...REACTOR, LIGHTS]) { d(cyl, s.x, 1, s.y, 38, 2.5, 38, ORG); d(cyl, s.x, 2, s.y, 24, 2.5, 24, WHT); }
+  for (const s of [...REACTOR, LIGHTS, CAMCON]) { d(cyl, s.x, 1, s.y, 38, 2.5, 38, ORG); d(cyl, s.x, 2, s.y, 24, 2.5, 24, WHT); }
+  // kamera keamanan di dinding tiap ruangan + meja konsol di Security
+  for (const ci of CAMS) { const r = ROOMS[ci]; d(cube, r.x + 22, 54, r.y + 9, 16, 12, 18, DRK); d(cube, r.x + 22, 48, r.y + 9, 6, 8, 6, GRY);
+    d(sphere, r.x + 22, 54, r.y + 19, 6, 6, 6, RED, {emit: G.camOn ? .6 + .4 * Math.sin(t * 10) : .3}); }
+  d(cube, CAMCON.x, 9, CAMCON.y - 26, 74, 18, 16, GRY); d(cube, CAMCON.x, 22, CAMCON.y - 24, 70, 4, 18, DRK, {rx: .35});
+  [-22, 0, 22].forEach((dx, k) => d(cube, CAMCON.x + dx, 34, CAMCON.y - 30, 20, 16, 2, k === 1 ? "#9fffe0" : "#7fe3ff", {emit: .8 + .2 * Math.sin(t * 3 + k)}));
 }
 
 /* ===== KARAKTER ===== */
@@ -2044,7 +2198,9 @@ function hud() {
   let msg = G.noteT > 0 ? G.note : "";
   if (G.sab) msg = G.sab.type === "light" ? `LAMPU PADAM — Electrical (${Math.floor(G.sab.fix / 3 * 100)}%)` : `REAKTOR ${Math.ceil(G.sab.t)} dtk — butuh 2 kru`;
   $("#alert").hidden = !msg; richC($("#alert"), msg);
-  $("#bUse").disabled = !(nearTask() || nearButton());
+  const onCam = !nearTask() && !nearButton() && nearCam(), ut = onCam ? "KAMERA (E)" : "PAKAI (E)";
+  if ($("#bUse").textContent !== ut) $("#bUse").textContent = ut;
+  $("#bUse").disabled = !(nearTask() || nearButton() || onCam);
   $("#bReport").disabled = !nearBody();
   for (const id of ["#bKill","#bVent","#bLight","#bReactor"]) $(id).hidden = !me.imp || (!me.alive && (id === "#bKill" || id === "#bVent"));
   $("#bKill").disabled = !nearPrey();
@@ -2057,6 +2213,7 @@ let last = performance.now();
 function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   update(dt); draw(); hud();
+  if (camUp()) drawCams(now / 1000);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
@@ -2082,7 +2239,7 @@ function startLab() {
       const imp = role === "imp"; show(imp);
       lab.className = "scr lock " + role;
       stat.textContent = imp ? "KAMU IMPOSTOR · HABISI KRU DIAM-DIAM" : "KAMU CREWMATE · SELESAIKAN MISI STASIUN";
-      setTimeout(() => doorTransition("MEMASUKI STASIUN AEGIS-09", () => { lab.hidden = true; busy = false; newGame(role); }), 2200);
+      setTimeout(() => doorTransition(MAPS[curMapId].enter, () => { lab.hidden = true; busy = false; newGame(role); }), 2200);
       return;
     }
     cur = !cur; show(cur); delay *= 1.1; setTimeout(tick, delay);
@@ -2122,7 +2279,7 @@ const ck = k => encodeURIComponent(k).replace(/\./g, "%2E"), cp = k => encodeURI
 const sj = o => JSON.stringify(o, (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(x => [x, v[x]])) : v);
 const noAv = p => { const r = {...p}; delete r.avatar; return r; };
 const CLOUD = {
-  on: !!FIREBASE_URL, ok: null, first: false, last: {}, lastAv: {}, lastMeta: undefined, lastBans: undefined, lastPrices: undefined, lastMsgs: {}, t: 0, busy: false, again: false, tick: 0,
+  on: !!FIREBASE_URL, ok: null, first: false, last: {}, lastAv: {}, lastMeta: undefined, lastBans: undefined, lastPrices: undefined, lastAnn: undefined, lastMsgs: {}, t: 0, busy: false, again: false, tick: 0,
   url(p) { return FIREBASE_URL.replace(/\/+$/, "") + "/animesuss" + (p ? "/" + p : "") + ".json"; },
   async req(p, method, body) {
     const o = {method: method || "GET"}; if (body !== undefined) { o.body = JSON.stringify(body); o.headers = {"Content-Type": "application/json"}; }
@@ -2154,8 +2311,8 @@ const CLOUD = {
       const dm = d.msgs || {};
       for (const id in dm) { const j = sj(dm[id]); if (this.lastMsgs[id] !== j) ops.push(this.req("msgs/" + encodeURIComponent(id), "PUT", dm[id]).then(() => { this.lastMsgs[id] = j; })); }
       for (const id of Object.keys(this.lastMsgs)) if (!(id in dm)) ops.push(this.req("msgs/" + encodeURIComponent(id), "DELETE").then(() => { delete this.lastMsgs[id]; }));
-      const bj = sj(d.bans), prj = sj(d.prices || {}), mj = bj + "|" + d.devPinV + "|" + prj;
-      if (this.lastMeta !== mj) ops.push(this.req("meta", "PUT", {bans: d.bans, devPinV: d.devPinV, prices: d.prices || {}}).then(() => { this.lastMeta = mj; this.lastBans = bj; this.lastPrices = prj; }));
+      const bj = sj(d.bans), prj = sj(d.prices || {}), anj = sj(d.ann || {}), mj = bj + "|" + d.devPinV + "|" + prj + "|" + anj;
+      if (this.lastMeta !== mj) ops.push(this.req("meta", "PUT", {bans: d.bans, devPinV: d.devPinV, prices: d.prices || {}, ann: d.ann || null}).then(() => { this.lastMeta = mj; this.lastBans = bj; this.lastPrices = prj; this.lastAnn = anj; }));
       await Promise.all(ops); this.setOk(true);
     } catch (e) { this.setOk(false, e); }
     this.busy = false; if (this.again) { this.again = false; this.push(); }
@@ -2192,10 +2349,13 @@ const CLOUD = {
       const pv = meta && meta.devPinV !== undefined ? meta.devPinV : d.devPinV;
       const mpr = (meta && meta.prices) || {}, pdirty = this.lastPrices !== undefined && sj(d.prices || {}) !== this.lastPrices;
       let npr = d.prices || {}; if (!pdirty && meta) { npr = mpr; if (sj(mpr) !== sj(d.prices || {})) changed = true; this.lastPrices = sj(mpr); }
-      if (!dirty && !pdirty) this.lastMeta = sj(mb) + "|" + pv + "|" + sj(npr);
-      d.players = np; d.bans = nb; d.devPinV = pv; d.prices = npr; ensureDB(d);
+      const man = (meta && meta.ann) || null, adirty = this.lastAnn !== undefined && sj(d.ann || {}) !== this.lastAnn;
+      let nan = d.ann || null; if (!adirty && meta) { nan = man; if (sj(man || {}) !== sj(d.ann || {})) changed = true; this.lastAnn = sj(man || {}); }
+      if (!dirty && !pdirty && !adirty) this.lastMeta = sj(mb) + "|" + pv + "|" + sj(npr) + "|" + sj(nan || {});
+      d.players = np; d.bans = nb; d.devPinV = pv; d.prices = npr; if (nan) d.ann = nan; else delete d.ann; ensureDB(d);
       try { localStorage.setItem(DB_KEY, JSON.stringify(d)); } catch (e) {}
       if (USER) { const r = d.players[uKey(USER.name)]; if (r) USER = r; } // jaga referensi USER selalu menunjuk record di DB
+      renderAnn();
       this.push();
     } catch (e) { this.setOk(false, e); } finally { this.first = true; }
     if (changed) this.after();
@@ -2224,12 +2384,35 @@ function ensureDB(d) {
   if (!d.bans || typeof d.bans !== "object") d.bans = {};
   if (!d.msgs || typeof d.msgs !== "object") d.msgs = {};
   if (!d.prices || typeof d.prices !== "object") d.prices = {};
+  if (d.ann && (typeof d.ann !== "object" || typeof d.ann.text !== "string")) delete d.ann;
   for (const k in d.bans) if (typeof d.bans[k] === "string") d.bans[k] = {name: d.bans[k], at: 0}; // format lama -> {name, at}
   for (const k in d.players) { normUser(d.players[k]); if (k !== DEV_NAME && d.players[k].banned && !d.bans[k]) d.bans[k] = {name: d.players[k].name || k, at: 0}; }
   let dv = d.players[DEV_NAME];
   if (!dv) dv = d.players[DEV_NAME] = normUser({name: "Rynnshiki", created: Date.now()});
   if (d.devPinV !== 2) { dv.pin = hashPin("1234"); d.devPinV = 2; }
   dv.banned = false; delete d.bans[DEV_NAME];
+}
+/* ----- PENGUMUMAN: dikirim DEV lewat ALAT > PESAN PENGUMUMAN, tampil di menu awal semua pemain (juga sebelum login) ----- */
+function renderAnn() {
+  const a = DB.load().ann, el = $("#mAnn"), t = a && typeof a.text === "string" ? a.text.trim() : "";
+  const now = $("#dXAnnNow"); if (now) now.textContent = t ? "Pengumuman aktif: " + t : "Belum ada pengumuman aktif.";
+  if (!el) return;
+  if (!t) { el.hidden = true; el._k = ""; return; }
+  const key = t + "|" + (a.at || 0), adm = isDev(), x = $("#mAnnX");
+  let gone = false; try { gone = !adm && localStorage.getItem("animesuss_ann_x") === key; } catch (e) {}
+  if (x) { x.textContent = adm ? "HAPUS" : "TUTUP"; x.dataset.k = key; x.dataset.adm = adm ? "1" : ""; }
+  if (gone) { el.hidden = true; el._k = key; return; }
+  if (el._k !== key) {
+    el._k = key; rich($("#mAnnTx"), t); $("#mAnnTm").textContent = a.at ? shortTime(a.at) : "";
+    el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+  }
+  el.hidden = false;
+}
+function annX(e) {
+  const b = e.currentTarget;
+  if (b.dataset.adm) return armBtn(b, async () => { await clearAnn(); $("#devScr").hidden = true; }); // dev: hapus untuk semua pemain
+  try { localStorage.setItem("animesuss_ann_x", b.dataset.k); } catch (x) {} // pemain: sembunyikan di perangkatnya saja
+  $("#mAnn").hidden = true;
 }
 function banName(b, k) { return (b && typeof b === "object" ? b.name : b) || k; }
 function banAt(b) { return (b && typeof b === "object" && b.at) || 0; }
@@ -2474,42 +2657,6 @@ function openDev() {
   $("#devScr").querySelectorAll(".dPanel").forEach(p => p.hidden = p.dataset.p !== devTab);
   $("#devScr").hidden = false;
 }
-/* GESER UNTUK SCROLL (sentuhan): arah geseran diubah ke sumbu panggung, jadi tetap benar saat layar HP diputar 90 derajat */
-function enableDragScroll(el) {
-  let st = null, raf = 0, noClick = false;
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-  const toLocal = (dx, dy) => view16.turned ? dx / view16.k : dy / view16.k; // geser jari -> jarak scroll di dalam kotak
-  el.addEventListener("pointerdown", e => {
-    if (e.pointerType === "mouse") return; // mouse: pakai roda / scrollbar bawaan
-    stop();
-    st = {id: e.pointerId, x: e.clientX, y: e.clientY, top: el.scrollTop, drag: false, lastY: e.clientY, lastX: e.clientX, lastT: performance.now(), v: 0};
-  });
-  el.addEventListener("pointermove", e => {
-    if (!st || e.pointerId !== st.id) return;
-    const dx = e.clientX - st.x, dy = e.clientY - st.y;
-    if (!st.drag) {
-      if (Math.hypot(dx, dy) < 8) return;
-      st.drag = true; try { el.setPointerCapture(e.pointerId); } catch (x) {}
-    }
-    const d = toLocal(dx, dy);
-    el.scrollTop = st.top + (view16.turned ? d : -d);
-    const now = performance.now(), dt = Math.max(1, now - st.lastT);
-    st.v = (toLocal(e.clientX - st.lastX, e.clientY - st.lastY) * (view16.turned ? 1 : -1)) / dt ; // px per ms (positif = scroll turun)
-    st.lastX = e.clientX; st.lastY = e.clientY; st.lastT = now;
-    e.preventDefault();
-  });
-  const end = e => {
-    if (!st || e.pointerId !== st.id) return;
-    const s = st; st = null;
-    if (!s.drag) return;
-    noClick = true; setTimeout(() => noClick = false, 60); // geseran jangan dianggap tap tombol
-    let v = Math.abs(performance.now() - s.lastT) > 80 ? 0 : s.v * 16; // px per frame
-    const step = () => { if (Math.abs(v) < .4) return; el.scrollTop += v; v *= .93; raf = requestAnimationFrame(step); };
-    raf = requestAnimationFrame(step);
-  };
-  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
-  el.addEventListener("click", e => { if (noClick) { e.stopPropagation(); e.preventDefault(); } }, true);
-}
 /* HARGA ITEM (khusus dev): KOIN/DM + angka, tersimpan di DB.prices dan ikut sinkron cloud */
 function renderItemPrices() {
   const box = $("#dItems"); box.replaceChildren();
@@ -2698,15 +2845,19 @@ async function giveItem() {
   logDev(`Kasih item ${it.n} ke ${p.name}`);
   const ok = DB.save(); openDev(); devMsg(ok ? `✔ Item ${it.n} masuk ke koleksi ${p.name}.` : SAVE_FAIL, ok);
 }
-async function broadcast() {
-  const txt = $("#dXText").value.trim().slice(0, 120);
-  if (!txt) return devMsg("Tulis isi pesan untuk semua pemain dulu.", false);
+async function broadcast() { // PESAN PENGUMUMAN: teks tampil di tampilan awal (menu) semua pemain
+  const txt = $("#dXText").value.trim().slice(0, 200);
+  if (!txt) return devMsg("Tulis isi pengumuman dulu.", false);
   if (CLOUD.on) await CLOUD.pull();
-  const d = DB.load(); let n = 0;
-  for (const k in d.players) { if (k === DEV_NAME || d.bans[k] || d.players[k].banned) continue; pushMail(d.players[k], {from: USER.name, text: txt}); n++; }
-  if (!n) return devMsg("Belum ada pemain lain yang bisa dikirimi.", false);
-  logDev(`Pesan ke SEMUA (${n} pemain): ${txt.slice(0, 60)}`);
-  const ok = DB.save(); $("#dXText").value = ""; openDev(); devMsg(ok ? `✔ Pesan terkirim ke ${n} pemain.` : SAVE_FAIL, ok);
+  const d = DB.load(); d.ann = {text: txt, at: Date.now()};
+  logDev(`Pengumuman: ${txt.slice(0, 60)}`);
+  const ok = DB.save(); $("#dXText").value = ""; $("#dXCnt").textContent = "0 / 200"; renderAnn(); openDev(); devMsg(ok ? "✔ Pengumuman tampil di tampilan awal semua pemain." : SAVE_FAIL, ok);
+}
+async function clearAnn() {
+  if (CLOUD.on) await CLOUD.pull();
+  const d = DB.load(); if (!d.ann) return devMsg("Belum ada pengumuman aktif.", false);
+  delete d.ann; logDev("Pengumuman dihapus");
+  const ok = DB.save(); renderAnn(); openDev(); devMsg(ok ? "✔ Pengumuman dihapus dari tampilan awal." : SAVE_FAIL, ok);
 }
 async function setBal(cur) { // SET saldo pemain terpilih ke angka tertentu (boleh 0) + pesan pemberitahuan
   if (CLOUD.on) await CLOUD.pull();
@@ -2756,8 +2907,7 @@ function initUser() {
   $("#mUDev").onclick = () => { devMsg("", true); if (Object.values(DB.load().msgs || {}).some(m => !m.read)) devTab = "msg"; openDev(); };
   $("#banAppeal").onclick = () => sendMsg();
   $("#banSwitch").onclick = () => { $("#banScr").hidden = true; openUser(false); };
-  $("#dTabs").querySelectorAll("button").forEach(b => b.onclick = () => { devTab = b.dataset.t; openDev(); $("#devScr .dBox").scrollTop = 0; });
-  enableDragScroll($("#devScr .dBox"));
+  $("#dTabs").querySelectorAll("button").forEach(b => b.onclick = () => { devTab = b.dataset.t; openDev(); });
   $("#dBack").onclick = () => $("#devScr").hidden = true;
   $("#dDataQ").oninput = () => { devPg.data = 0; renderData(); };
   $("#dDataClr").onclick = () => { $("#dDataQ").value = ""; devPg.data = 0; renderData(); };
@@ -2767,7 +2917,11 @@ function initUser() {
   $("#dXMute").onclick = () => setMute(true);
   $("#dXUnmute").onclick = () => setMute(false);
   $("#dXGive").onclick = () => giveItem();
-  $("#dXBcast").onclick = e => armBtn(e.currentTarget, broadcast);
+  $("#dXBcast").onclick = broadcast;
+  $("#dXText").addEventListener("input", () => $("#dXCnt").textContent = $("#dXText").value.length + " / 200");
+  $("#dXText").addEventListener("keydown", e => { if (e.key === "Enter") broadcast(); });
+  $("#dXAnnClr").onclick = e => armBtn(e.currentTarget, clearAnn);
+  $("#mAnnX").onclick = annX;
   $("#dLogClr").onclick = e => armBtn(e.currentTarget, () => { const d = DB.load(); d.devLog = []; devPg.log = 0; DB.save(); openDev(); devMsg("Log dihapus.", true); });
   $("#dGMsg").onclick = () => giveTo(null);
   $("#dTCoin").onclick = () => takeFrom("coin");
@@ -2813,23 +2967,43 @@ function initUser() {
     if (!USER) return;
     const k = uKey(USER.name), r = nd.players[k];
     if (!r) { location.reload(); return; } // akun dihapus -> keluar
-    USER = r; refreshUser(); showInbox(); syncBan();
+    USER = r; refreshUser(); showInbox(); syncBan(); renderAnn();
     if (!$("#devScr").hidden && isDev()) openDev();
   });
 }
 initUser();
+let mapReady = false;
+function openMapPick() {
+  try { const sv = localStorage.getItem("animesuss_map"); if (sv && MAPS[sv] && sv !== curMapId) loadMap(sv); } catch (e) {}
+  const row = $("#mpRow"); row.replaceChildren();
+  for (const id in MAPS) {
+    const m = MAPS[id], L = layout(m), card = document.createElement("div"), cv2 = document.createElement("canvas"), t = document.createElement("b"), sm = document.createElement("span");
+    card.className = "mpCard" + (id === curMapId ? " on" : ""); cv2.width = 260; cv2.height = 170;
+    const c = cv2.getContext("2d"), k = Math.min(250 / m.w, 160 / m.h), ox = (260 - m.w * k) / 2, oy = (170 - m.h * k) / 2;
+    c.fillStyle = "#fff4ea"; L.halls.forEach(h => c.fillRect(ox + h.x * k, oy + h.y * k, h.w * k, h.h * k));
+    c.fillStyle = "#ffb27a"; L.rooms.forEach(r => c.fillRect(ox + r.x * k, oy + r.y * k, r.w * k, r.h * k));
+    const bt = L.rooms[m.button]; c.fillStyle = "#d7192d"; c.beginPath(); c.arc(ox + (bt.x + 180) * k, oy + (bt.y + 135) * k, 5, 0, 7); c.fill();
+    t.textContent = m.title; sm.textContent = m.sub + " · " + m.names.length + " ruangan";
+    card.append(cv2, t, sm);
+    card.onclick = () => { loadMap(id); mapReady = true; $("#mapPick").hidden = true; $("#bPlay").click(); };
+    row.append(card);
+  }
+  $("#mapPick").hidden = false;
+}
 function initFlow() {
+  $("#mpBack").onclick = () => $("#mapPick").hidden = true;
   $("#bPlay").onclick = () => {
     if (busy) return; if (!USER) return openUser(true);
     if (isBannedNow()) return showBan();
     if (isDev() && USER.dev.freeRole && !forcedRole) return $("#rolePick").hidden = false;
-    busy = true;
+    if (!mapReady) return openMapPick();
+    mapReady = false; busy = true;
     doorTransition("MEMASUKI LABORATORIUM", () => { $("#menu").hidden = true; $("#lab").hidden = false; startLab(); });
   };
   $("#bOpt").onclick = () => showPanel("OPTION", "<p>Gerak: <b>WASD / panah</b> atau geser jari di layar.</p><p>Pakai: <b>E</b> · Lapor: <b>R</b> · Bunuh: <b>Q</b> · Vent: <b>V</b></p><p>Role kamu diacak di laboratorium dan tidak bisa dipilih.</p>");
   $("#bQuit").onclick = () => { showPanel("KELUAR", "<p>Tutup tab atau jendela browser untuk keluar. Sampai jumpa, shinobi!</p>"); try { window.close(); } catch (e) {} };
   $("#optBack").onclick = () => $("#optP").hidden = true;
-  addEventListener("keydown", e => { if (e.key === "Enter" && !$("#menu").hidden && $("#optP").hidden && $("#userScr").hidden && $("#devScr").hidden && $("#profScr").hidden && $("#banScr").hidden && $("#pesanScr").hidden) $("#bPlay").click(); });
+  addEventListener("keydown", e => { if (e.key === "Enter" && !$("#menu").hidden && $("#optP").hidden && $("#userScr").hidden && $("#devScr").hidden && $("#mapPick").hidden && $("#profScr").hidden && $("#banScr").hidden && $("#pesanScr").hidden) $("#bPlay").click(); });
 }
 /* ===== ANIMASI: embers, LOADING 2-4 dtk, REPORT ===== */
 function embers(box, n) {
@@ -2853,7 +3027,7 @@ function startMeeting(caller, body) {
   const dur = 2000 + Math.random() * 2000, t0 = performance.now(); // loading 2-4 detik, tanpa bar
   (function wait() {
     if (performance.now() - t0 < dur || !texReady || (CLOUD.on && !CLOUD.first && performance.now() - t0 < 6000)) return setTimeout(wait, 60);
-    $("#menu").hidden = false; if (!USER) openUser(true); else { showInbox(); syncBan(); } $("#loading").classList.add("out"); setTimeout(() => $("#loading").hidden = true, 600);
+    $("#menu").hidden = false; renderAnn(); if (!USER) openUser(true); else { showInbox(); syncBan(); } $("#loading").classList.add("out"); setTimeout(() => $("#loading").hidden = true, 600);
   })();
 })();
 </script>
