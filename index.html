@@ -491,6 +491,11 @@ h1{color:#d7192d;text-shadow:3px 3px 0 #fff,6px 6px 0 #7a0c18}
 .noteBubble{position:relative;margin:4px 6px 10px;padding:9px 14px;text-align:left;background:#fff59a;border:3px solid #1a1a1a;border-radius:16px 6px 14px 6px/6px 14px 6px 16px;box-shadow:3px 4px 0 #1a1a1a;transform:rotate(.6deg);font:400 21px/1.2 "Patrick Hand","Comic Sans MS",cursive;color:#1a1a1a}
 .noteBubble b{font:400 22px "Gochi Hand",cursive;color:#d7192d}
 .dBox.hd.dWide{width:900px;padding:16px 26px 12px}
+/* MENU DEV bisa di-scroll: geser jari (HP, termasuk saat layar diputar), roda mouse, atau scrollbar */
+#devScr .dBox{touch-action:none;overscroll-behavior:contain;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#1a1a1a #fffdf3}
+#devScr .dBox::-webkit-scrollbar{width:10px}
+#devScr .dBox::-webkit-scrollbar-thumb{background:#1a1a1a;border-radius:6px}
+#devScr .dBox::-webkit-scrollbar-track{background:#fffdf3}
 .dHead{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
 .dHead h2{margin:0 0 4px;font-size:38px}
 .dTabs{display:flex;justify-content:center;gap:8px;margin:6px 0 12px}
@@ -2469,6 +2474,42 @@ function openDev() {
   $("#devScr").querySelectorAll(".dPanel").forEach(p => p.hidden = p.dataset.p !== devTab);
   $("#devScr").hidden = false;
 }
+/* GESER UNTUK SCROLL (sentuhan): arah geseran diubah ke sumbu panggung, jadi tetap benar saat layar HP diputar 90 derajat */
+function enableDragScroll(el) {
+  let st = null, raf = 0, noClick = false;
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  const toLocal = (dx, dy) => view16.turned ? dx / view16.k : dy / view16.k; // geser jari -> jarak scroll di dalam kotak
+  el.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse") return; // mouse: pakai roda / scrollbar bawaan
+    stop();
+    st = {id: e.pointerId, x: e.clientX, y: e.clientY, top: el.scrollTop, drag: false, lastY: e.clientY, lastX: e.clientX, lastT: performance.now(), v: 0};
+  });
+  el.addEventListener("pointermove", e => {
+    if (!st || e.pointerId !== st.id) return;
+    const dx = e.clientX - st.x, dy = e.clientY - st.y;
+    if (!st.drag) {
+      if (Math.hypot(dx, dy) < 8) return;
+      st.drag = true; try { el.setPointerCapture(e.pointerId); } catch (x) {}
+    }
+    const d = toLocal(dx, dy);
+    el.scrollTop = st.top + (view16.turned ? d : -d);
+    const now = performance.now(), dt = Math.max(1, now - st.lastT);
+    st.v = (toLocal(e.clientX - st.lastX, e.clientY - st.lastY) * (view16.turned ? 1 : -1)) / dt ; // px per ms (positif = scroll turun)
+    st.lastX = e.clientX; st.lastY = e.clientY; st.lastT = now;
+    e.preventDefault();
+  });
+  const end = e => {
+    if (!st || e.pointerId !== st.id) return;
+    const s = st; st = null;
+    if (!s.drag) return;
+    noClick = true; setTimeout(() => noClick = false, 60); // geseran jangan dianggap tap tombol
+    let v = Math.abs(performance.now() - s.lastT) > 80 ? 0 : s.v * 16; // px per frame
+    const step = () => { if (Math.abs(v) < .4) return; el.scrollTop += v; v *= .93; raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+  el.addEventListener("click", e => { if (noClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
 /* HARGA ITEM (khusus dev): KOIN/DM + angka, tersimpan di DB.prices dan ikut sinkron cloud */
 function renderItemPrices() {
   const box = $("#dItems"); box.replaceChildren();
@@ -2715,7 +2756,8 @@ function initUser() {
   $("#mUDev").onclick = () => { devMsg("", true); if (Object.values(DB.load().msgs || {}).some(m => !m.read)) devTab = "msg"; openDev(); };
   $("#banAppeal").onclick = () => sendMsg();
   $("#banSwitch").onclick = () => { $("#banScr").hidden = true; openUser(false); };
-  $("#dTabs").querySelectorAll("button").forEach(b => b.onclick = () => { devTab = b.dataset.t; openDev(); });
+  $("#dTabs").querySelectorAll("button").forEach(b => b.onclick = () => { devTab = b.dataset.t; openDev(); $("#devScr .dBox").scrollTop = 0; });
+  enableDragScroll($("#devScr .dBox"));
   $("#dBack").onclick = () => $("#devScr").hidden = true;
   $("#dDataQ").oninput = () => { devPg.data = 0; renderData(); };
   $("#dDataClr").onclick = () => { $("#dDataQ").value = ""; devPg.data = 0; renderData(); };
